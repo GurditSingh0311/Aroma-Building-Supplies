@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>Aroma Building Supplies</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+
+/* Homepage rhythm and visual refinement */
+.category-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  main section { padding-top: 4.5rem !important; padding-bottom: 4.5rem !important; }
+  main section:first-of-type { padding-top: 5.5rem !important; padding-bottom: 5rem !important; }
+  main section:nth-of-type(3) { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+  main section:nth-of-type(5) [data-location] { height: 23rem !important; }
+}
+
+/* Hero trust row: useful proof points without three floating cards */
+main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 {
+  gap: 0;
+  border-top: 1px solid #CBD5E1;
+  margin-top: .5rem;
+  padding-top: 1.25rem;
+}
+main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 > div {
+  padding: .25rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 > div:first-child { padding-left: 0; }
+main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 > div + div { border-left: 1px solid #CBD5E1; }
+main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 > div > div:first-child {
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+}
+
+/* Contractor benefits: integrated into the navy band */
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 { gap: 0; }
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 > div {
+  padding: .25rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 > div:first-child { padding-left: 0; }
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 > div + div { border-left: 1px solid rgba(191,199,211,.28); }
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 > div > div:first-child {
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+}
+
+/* Why Choose Aroma: compact horizontal features strip */
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 { gap: 0; }
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div {
+  padding: .5rem 2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div:first-child { padding-left: 0; }
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div + div { border-left: 1px solid #CBD5E1; }
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div > div:first-child {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+}
+
+/* Deals get their own soft surface; About loses the extra card shell */
+main section:nth-of-type(7) { background: #EFF4FF !important; }
+main section:nth-of-type(8) > div > div {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 1023px) {
+  main section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+}
+
+@media (max-width: 639px) {
+  main section { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+  main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3,
+  main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3,
+  main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 { gap: 1rem; }
+  main section:first-of-type .grid.grid-cols-1.sm\:grid-cols-3 > div,
+  main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 > div,
+  main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div {
+    padding: .25rem 0;
+    border-left: 0;
+  }
+}
+
+/* Final homepage polish */
+main section:nth-of-type(2) {
+  padding-top: 3rem !important;
+}
+
+main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 p {
+  display: -webkit-box;
+  min-height: 2.5rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+main section:nth-of-type(3) .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 > div:nth-child(n+5) {
+  display: none;
+}
+
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 h4 {
+  font-size: 1.15rem;
+  line-height: 1.45rem;
+}
+
+main section:nth-of-type(4) .grid.grid-cols-1.sm\:grid-cols-3 p {
+  font-size: .875rem;
+  line-height: 1.35rem;
+}
+
+main section:nth-of-type(5) .flex.flex-wrap.gap-2 > span {
+  padding: .375rem .75rem;
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+main section:nth-of-type(5) .flex.flex-wrap.gap-2 > span:nth-child(5),
+main section:nth-of-type(5) .flex.flex-wrap.gap-2 > span:nth-child(6) {
+  display: none;
+}
+
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div > div:first-child {
+  width: 3rem;
+  height: 3rem;
+}
+
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 h3 {
+  font-size: 1.15rem;
+}
+
+main section:nth-of-type(6) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 p {
+  font-size: .875rem;
+  line-height: 1.35rem;
+}
+
+main section:nth-of-type(9) a[href^="tel:"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.45);
+}
+
+footer .text-body-sm {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+footer .text-label-technical {
+  font-size: 12px;
+}
+
+@media (min-width: 1024px) {
+  main section:first-of-type {
+    padding-bottom: 3.25rem !important;
+  }
+
+  main section:first-of-type .lg\:col-span-7 {
+    grid-column: span 6 / span 6;
+  }
+
+  main section:first-of-type .lg\:col-span-5 {
+    grid-column: span 6 / span 6;
+  }
+
+  main section:first-of-type .aspect-\[4\/3\] {
+    min-height: 25rem;
+  }
+
+  main section:nth-of-type(8) .lg\:col-span-7 {
+    grid-column: span 6 / span 6;
+  }
+
+  main section:nth-of-type(8) .lg\:col-span-5 {
+    grid-column: span 6 / span 6;
+  }
+
+  main section:nth-of-type(8) .h-72 {
+    height: 21rem;
+  }
+}
+
+@media (max-width: 639px) {
+  main section:nth-of-type(2) {
+    padding-top: 2.25rem !important;
+  }
+
+  footer .text-body-sm {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* Simplified hero and homepage merchandising */
+main section:first-of-type .lg\:col-span-7 > .inline-flex,
+main section:first-of-type .lg\:col-span-5 .absolute.top-4,
+main section:first-of-type .lg\:col-span-7 > .grid.grid-cols-1.sm\:grid-cols-3,
+main section:first-of-type .lg\:col-span-7 > .flex.flex-wrap a[href^="tel:"] {
+  display: none !important;
+}
+
+main section:first-of-type .lg\:col-span-7 {
+  gap: 1.25rem;
+}
+
+main section:first-of-type .lg\:col-span-7 > .flex.flex-wrap {
+  padding-top: .5rem;
+}
+
+main section:nth-of-type(7) {
+  display: none;
+}
+
+header img[alt="Aroma Building Supplies Logo"],
+footer img[alt="Aroma Building Supplies Logo"] {
+  content: url("images/aroma-logo-transparent.png");
+  object-fit: contain;
+}
+
+header img[alt="Aroma Building Supplies Logo"] {
+  width: 4rem;
+  height: 4rem;
+}
+
+footer img[alt="Aroma Building Supplies Logo"] {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a {
+    grid-column: span 2 / span 2;
+  }
+
+  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* Full-image rotating hero */
+main section.hero-slideshow {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 620px;
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+  overflow: hidden;
+  background: #101828;
+}
+
+.hero-slideshow .hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1s ease, transform 6s ease;
+}
+
+.hero-slideshow .hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slideshow .hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-slideshow .hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, rgba(11,28,48,.9) 0%, rgba(11,28,48,.72) 45%, rgba(11,28,48,.2) 78%, rgba(11,28,48,.08) 100%);
+}
+
+.hero-slideshow > .max-w-7xl {
+  width: 100%;
+}
+
+.hero-slideshow > .max-w-7xl > .grid {
+  display: block;
+}
+
+.hero-slideshow .hero-copy {
+  max-width: 720px;
+}
+
+.hero-slideshow .hero-copy h1,
+.hero-slideshow .hero-copy p {
+  color: #ffffff;
+}
+
+.hero-slideshow .hero-copy p {
+  color: rgba(255,255,255,.86);
+}
+
+.hero-slideshow .hero-copy > .flex.flex-wrap a:nth-child(2) {
+  border-color: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.95);
+}
+
+.hero-slideshow .hero-dots {
+  display: flex;
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+
+.hero-slideshow .hero-dot {
+  width: 2.25rem;
+  height: .25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(255,255,255,.4);
+  transition: background-color .3s ease, width .3s ease;
+}
+
+.hero-slideshow .hero-dot.is-active {
+  width: 3.25rem;
+  background: #ffffff;
+}
+
+@media (max-width: 767px) {
+  main section.hero-slideshow {
+    min-height: 560px;
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .hero-slideshow .hero-overlay {
+    background: rgba(11,28,48,.72);
+  }
+
+  .hero-slideshow .hero-copy h1 {
+    font-size: 2.5rem;
+    line-height: 1.08;
+  }
+}
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "on-secondary-fixed": "#141b2c",
+        "on-primary-container": "#fdfcff",
+        "on-tertiary-fixed-variant": "#930011",
+        "secondary-fixed-dim": "#bfc6dc",
+        "surface-bright": "#f8f9ff",
+        "on-secondary-fixed-variant": "#3f4759",
+        "secondary-fixed": "#dbe2f9",
+        "primary-fixed": "#cee5ff",
+        "primary-fixed-dim": "#98cbff",
+        "surface-container-low": "#eff4ff",
+        "on-error": "#ffffff",
+        "background": "#f8f9ff",
+        "outline-variant": "#bfc7d3",
+        "badge-red-soft": "#FEE4E2",
+        "error-container": "#ffdad6",
+        "error": "#ba1a1a",
+        "primary": "#006098",
+        "canvas-bg": "#F7F9FC",
+        "on-background": "#0b1c30",
+        "secondary-container": "#dbe2f9",
+        "inverse-primary": "#98cbff",
+        "on-primary": "#ffffff",
+        "secondary": "#565e71",
+        "on-error-container": "#93000a",
+        "tertiary": "#bb0018",
+        "tertiary-container": "#e3222a",
+        "on-tertiary": "#ffffff",
+        "inverse-on-surface": "#eaf1ff",
+        "on-surface-variant": "#3f4851",
+        "on-secondary": "#ffffff",
+        "surface-container-high": "#dce9ff",
+        "surface-tint": "#00639c",
+        "on-tertiary-container": "#fffbff",
+        "tertiary-fixed": "#ffdad6",
+        "inverse-surface": "#213145",
+        "surface-container": "#e5eeff",
+        "on-primary-fixed-variant": "#004a77",
+        "surface": "#f8f9ff",
+        "surface-container-lowest": "#ffffff",
+        "border-subtle": "#E2E8F0",
+        "surface-card": "#FFFFFF",
+        "text-primary": "#101828",
+        "primary-container": "#007abf",
+        "surface-dim": "#cbdbf5",
+        "outline": "#6f7883",
+        "on-secondary-container": "#5c6477",
+        "border-medium": "#CBD5E1",
+        "on-tertiary-fixed": "#410003",
+        "on-surface": "#0b1c30",
+        "text-muted": "#475467",
+        "on-primary-fixed": "#001d33",
+        "success-green": "#16A34A",
+        "tertiary-fixed-dim": "#ffb3ad",
+        "surface-variant": "#d3e4fe",
+        "badge-red": "#E9272E",
+        "surface-container-highest": "#d3e4fe"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      "spacing": {
+        "space-xl": "2.5rem",
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "gutter": "1.5rem",
+        "space-md": "1rem",
+        "gutter-sm": "1rem",
+        "space-lg": "1.5rem",
+        "margin": "2rem",
+        "margin-mobile": "1rem"
+      },
+      "fontFamily": {
+        "body-md": [
+          "Work Sans"
+        ],
+        "headline-lg-mobile": [
+          "Space Grotesk"
+        ],
+        "body-sm": [
+          "Work Sans"
+        ],
+        "display-hero": [
+          "Space Grotesk"
+        ],
+        "label-lg": [
+          "Space Grotesk"
+        ],
+        "headline-sm": [
+          "Space Grotesk"
+        ],
+        "label-md": [
+          "Space Grotesk"
+        ],
+        "display-hero-mobile": [
+          "Space Grotesk"
+        ],
+        "label-technical": [
+          "Space Grotesk"
+        ],
+        "body-lg": [
+          "Work Sans"
+        ],
+        "headline-lg": [
+          "Space Grotesk"
+        ],
+        "headline-md": [
+          "Space Grotesk"
+        ]
+      },
+      "fontSize": {
+        "body-md": [
+          "16px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "400"
+          }
+        ],
+        "headline-lg-mobile": [
+          "28px",
+          {
+            "lineHeight": "34px",
+            "letterSpacing": "-0.01em",
+            "fontWeight": "700"
+          }
+        ],
+        "body-sm": [
+          "14px",
+          {
+            "lineHeight": "20px",
+            "fontWeight": "400"
+          }
+        ],
+        "display-hero": [
+          "56px",
+          {
+            "lineHeight": "64px",
+            "letterSpacing": "-0.03em",
+            "fontWeight": "700"
+          }
+        ],
+        "label-lg": [
+          "15px",
+          {
+            "lineHeight": "20px",
+            "letterSpacing": "0.02em",
+            "fontWeight": "600"
+          }
+        ],
+        "headline-sm": [
+          "20px",
+          {
+            "lineHeight": "26px",
+            "fontWeight": "600"
+          }
+        ],
+        "label-md": [
+          "13px",
+          {
+            "lineHeight": "18px",
+            "letterSpacing": "0.03em",
+            "fontWeight": "600"
+          }
+        ],
+        "display-hero-mobile": [
+          "36px",
+          {
+            "lineHeight": "42px",
+            "letterSpacing": "-0.02em",
+            "fontWeight": "700"
+          }
+        ],
+        "label-technical": [
+          "12px",
+          {
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em",
+            "fontWeight": "700"
+          }
+        ],
+        "body-lg": [
+          "18px",
+          {
+            "lineHeight": "28px",
+            "fontWeight": "400"
+          }
+        ],
+        "headline-lg": [
+          "38px",
+          {
+            "lineHeight": "46px",
+            "letterSpacing": "-0.02em",
+            "fontWeight": "700"
+          }
+        ],
+        "headline-md": [
+          "26px",
+          {
+            "lineHeight": "32px",
+            "letterSpacing": "-0.01em",
+            "fontWeight": "600"
+          }
+        ]
+      }
+    },
+  }
+}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50"><div class="bg-text-primary text-surface-container-lowest text-label-technical font-label-technical border-b border-surface-variant/20"><div class="max-w-7xl mx-auto px-margin flex items-center justify-between h-9"><div class="flex items-center gap-space-sm"><span class="text-surface-container-low font-medium tracking-wide">Free Local Delivery Available</span></div><div class="flex items-center gap-space-md text-outline-variant font-medium"><span class="">Call: <a class="text-surface-container-lowest hover:text-primary-fixed-dim transition-colors" href="tel:2368080340">(236) 808-0340</a></span><span class="text-outline">|</span><span class="">Mon–Sat: 7:00 AM – 4:00 PM</span></div></div></div><div class="bg-surface-card border-b border-border-subtle shadow-[0_1px_3px_rgba(16,24,40,0.05)]"><div class="max-w-7xl mx-auto px-margin flex items-center justify-between h-20"><div class="flex items-center gap-space-md"><a class="flex items-center" data-path="home" href="#"><img alt="Aroma Building Supplies Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WYGwMT05WJpWv4xCFbUKQl5TVBom731NtKzaeQdk6g_QTGLy0oYbAJbH1SUX2uI7exwM0ZK2iK1qmkkA_T-85vASU2le8Pbvpp6bF5yy2g0TL9vFRY5jVj9BynelzWGgfn-v3DHSgUQqXD1hysw1g9lBchK-az5evpQi4_DVMvMYwt7B46nd1_MqVyMz6lSQSVVjosN-XmOo_R6xd-31UdeYpvhHm2syjLoytVaj62-Wv3lhN34l6JEA"></a></div><nav class="hidden lg:flex items-center gap-space-lg text-label-lg font-label-lg" data-active-classes="text-primary font-semibold"><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="home" href="#">Home</a><div class="relative group py-space-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" data-path="product-catalog" href="#">Products</a><div class="absolute left-0 top-full hidden group-hover:block w-64 bg-surface-card border border-border-subtle rounded-lg shadow-lg py-space-xs z-50"><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="rainware" href="#">Rainware</a><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="exterior" href="#">Exterior</a><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="roofing" href="#">Roofing</a><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="deck-vinyl" href="#">Deck Vinyl</a><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="insulation" href="#">Insulation</a><a class="block px-space-md py-space-xs text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="adhesives-and-sealants" href="#">Adhesives &amp; Sealants</a></div></div><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="contractor-pricing" href="#">Contractor Pricing</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="delivery-areas" href="#">Delivery</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About Us</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:flex items-center gap-space-xs text-text-primary hover:text-primary transition-colors font-label-lg text-label-lg font-semibold" href="tel:2368080340"><span class="material-symbols-outlined text-[20px] text-primary">call</span><span class="">(236) 808-0340</span></a><a class="inline-flex items-center justify-center px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg tracking-wide uppercase transition-all shadow-[0_1px_2px_rgba(16,24,40,0.05)]" data-path="request-a-quote" href="#">Request a Quote</a></div></div></div></header><main class="w-full pt-[116px] bg-canvas-bg min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Notification / Yard Status Bar -->
+
+<!-- 1. HERO SECTION -->
+<section class="w-full py-space-xl"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center"><div class="lg:col-span-7 flex flex-col gap-space-md"><div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-lg bg-surface-container text-primary font-label-technical text-label-technical uppercase tracking-wider font-bold"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>RETAIL • WHOLESALE • BUILDING SUPPLIES</div><h1 class="font-display-hero text-display-hero text-text-primary tracking-tight">BUILDING SUPPLIES FOR EVERY PROJECT.</h1><p class="font-body-lg text-body-lg text-text-muted max-w-2xl">Quality building materials at competitive prices for contractors, trades and homeowners across the Lower Mainland.</p><div class="flex flex-wrap items-center gap-space-md pt-space-xs"><a class="inline-flex items-center justify-center px-space-lg py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg uppercase tracking-wide transition-all shadow-md" data-path="product-catalog" href="#">Browse Products</a><a class="inline-flex items-center justify-center px-space-lg py-3 rounded-lg bg-surface-card hover:bg-surface-container-low text-text-primary font-label-lg text-label-lg uppercase tracking-wide transition-all shadow-sm border border-border-subtle" data-path="request-a-quote" href="#">Request a Quote</a><a class="inline-flex items-center gap-2 px-space-md py-3 text-text-primary hover:text-primary transition-colors font-label-lg text-label-lg font-semibold" href="tel:2368080340"><span class="material-symbols-outlined text-[20px] text-primary">call</span>(236) 808-0340</a></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-md"><div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-card shadow-sm border border-border-subtle"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">storefront</span></div><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Retail &amp; Wholesale</span><span class="font-body-sm text-body-sm text-text-muted">For homeowners and trades</span></div></div><div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-card shadow-sm border border-border-subtle"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">price_change</span></div><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Bulk Pricing</span><span class="font-body-sm text-body-sm text-text-muted">Special pricing available</span></div></div><div class="flex items-center gap-3 p-space-sm rounded-lg bg-surface-card shadow-sm border border-border-subtle"><div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">local_shipping</span></div><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Free Local Delivery</span><span class="font-body-sm text-body-sm text-text-muted">Available in our service area</span></div></div></div></div><div class="lg:col-span-5 relative"><div class="relative rounded-xl overflow-hidden shadow-xl bg-surface-card aspect-[4/3] w-full"><img alt="Aroma Building Supplies Chilliwack yard and warehouse" class="w-full h-full object-cover" src="images/hero-warehouse-yard.png"><div class="absolute top-4 left-4 bg-surface-card/95 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-md flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">LOCAL BUILDING SUPPLIER • Chilliwack, BC</span></div></div></div></div></div></section>
+<!-- 2. SHOP BY CATEGORY SECTION -->
+<section class="w-full py-space-xl bg-surface"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm"><div class="flex flex-col gap-1"><span class="font-label-technical text-label-technical uppercase tracking-widest text-primary font-bold">SHOP OUR PRODUCTS</span><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">SHOP BY CATEGORY</h2><p class="font-body-md text-body-md text-text-muted">Everything you need for your next project.</p></div><a class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface font-label-lg text-label-lg font-semibold uppercase" data-path="product-catalog" href="#">Explore Complete Catalog<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md"><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="rainware" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern architectural aluminum gutters and downspout systems" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBW32FW7bjbgQIuE9ucNF-4DLytMTrA0GgsxY0chyK_aKmWQxvjevVvnhv-fTewilIe8rv32-ulG5kZ0LKGt2WiuiNFwa59TPsXzg_2c_LN1OBx1dk1x3MkH4XTJGQPeCQNEdZaPlIUllOLhfUA4kxu9qugdUMEj2CxhF5gRfmFFXd_TJbWJms9Lk88twpX2jhc4Rwa8oGL0kFZQGTXrcS3ZqHIyCLuPoMbr5cqYxeOcr1wGSpcfuS"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Rainware</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Gutters, downspouts, elbows, hangers, outlets and accessories in 5-inch, 2x3, and premium gutter coils.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="exterior" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Architectural fiber cement exterior siding boards" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa0GIsL6ExY8cxTKKvA16Zx8X76y8rtdkGHbVRjEuca4S5E02di6RFjUSSPLktfrNRH4pbvP8NZJYhi5_fZICUwkG93FDsLi3gvsUv0KIp1oGhYvKZ-g8oqOPATtoMkFEkeMVOfF0z8QQIRnh3GOzl_GGUkQaARqdOUHCcbR9AQeRCm52h_oXDx28joOS7u9vKFowovGTP60aBFt5L1Gpwuml0Y78BS61xGMff-SBRuK7b4wO0POJA"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Exterior</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">James Hardie fiber cement, ChamClad architectural panels, vented soffit, trims, and corner profiles.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="roofing" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Roofing materials and underlayments" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7BMFtNf3OZnGWd3sKzFJ3vH7Kas1STFZx_q75jW9WFJvkX7eQMZZ_sue0e9-qkCPyf3nL-6GaGq1wqnK6vYyuvVh_rR3FsZ3qQAR8Gd8eSekUEFAbB3WXq4oX_GDMJD-ZQsZLyUKnc4MQrjF_u-JEGo70qYmslpv89FV2wWFGfCb--GOkbvEGG5yKps_8XJZ--cLxb2wapd8Uy9axm_FIwJ9uj42Q1F59A3AEmYmmm8_aXdHX-2A"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Roofing</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Synthetic roofing underlayments, heavy-gauge drip edges, flashings, valley rolls, and ventilation fixtures.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="deck-vinyl" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="PVC deck vinyl membrane rolls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvSIjLho-kljUZvFVVUy7WMTHizLp6uvaWp3nSr2-Z7f45n2mV8mLI1RvbagNPZvYxuki-rpr4Bf88ZEpKFHYb1EDHEDIx1C8_Strij1L3Do4nh54Mtinq_CU-P42RuGTSXYG-mG5MrbX9c72lcyD0RT9OBRH1ZfVx1jRTPbFbYkc-rJ5CqzpIw-49r8WxtG86J2k2VzWJX5QLXWVsEtAGQpdOj04YORgXBaxQuby33As9zWisvATw"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Deck Vinyl</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Heavy-duty 65 mil textured deck vinyl membranes, trims, PVC-coated flashings, and edge weld details.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="insulation" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Pallets of Rockwool stone wool insulation bags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4IWLoTnrzae5EdkA-zLBpgUD2ybetaexGUtbAU8tPdNfKrvGUS-CenEiMy2lVVBv4NkhfpkHfQQkNVyJ81bARD_8Ot0LsArGvh2d5NdOQLjHLegkT64cW546bJLrJp5UMC0G0WDzfhZ6UnBneIj7ju4Q_UZM2lTZSur58YNEI-LZAdy-lyN4OIjypQtr7Yr90xAuNjIakuQYvJ68OD3x6p_e6cu-16y1HjQ3wtOo3eHAHM5VEA93Y"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Insulation</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Rockwool Comfortbatt, sound &amp; fire batts, fiberglass insulation, poly vapor barriers, and tape.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a><a class="group flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all" data-path="adhesives-and-sealants" href="#"><div class="h-44 w-full relative overflow-hidden bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Industrial caulking cartridges and sealants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA0gT32-7VH0chRXRjADGuuyA_GLA_nArjKNAcYhrpNGPT8Cfv0nURRGGPud-d4cCSKx3Yv3cbbryIfyrFhi5dIDO6ElAL3peIgsQFCLhoIU8CKpUZKUrhmkPLF4wvAj_hi5FfVp_PbkXJxBc6aD7NhNQZe_lC98gmKiKArmM8oKQMyNGgPbsvrrv04LJ8HBAzW7RvGzTYn-WpcE9OpKFvrvOQ_QJkq9Y2MwP2wBNU_dDV5cUX-JIy"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm"><div class="flex flex-col gap-1"><h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Adhesives &amp; Sealants</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Tremco 830, ABS 295, contact adhesives, Duradek vinyl deck glues, professional foam, and weather flash tape.</p></div><div class="pt-2 flex items-center justify-between text-primary font-label-lg text-label-lg font-semibold uppercase"><span class="">View Products</span><span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></div></div></a></div></div></section>
+<!-- 3. FEATURED / POPULAR PRODUCTS GRID (Non-Ecommerce Direct Contractor Order) -->
+<section class="w-full py-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm"><div class="flex flex-col gap-1"><span class="font-label-technical text-label-technical uppercase tracking-widest text-primary font-bold">POPULAR PRODUCTS</span><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">POPULAR PRODUCTS</h2></div><a class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface font-label-lg text-label-lg font-semibold uppercase" data-path="product-catalog" href="#">View All Products<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md"><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Seamless 5-inch K-Style aluminum gutter profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD58H-utWf1VNwaoLzm6nX6WmWWblpsL1VWi-Yadhnf9puf1C5hYQEJAwfzUZgrQ7lRepINuNdaBzQbmkoQaLc624d9Vj1m5PeCPsOd6OCamu59NUQYgin_JbPBh_1RTFBrOsAaCNchK0HK3fUyXFbzC0zr0dRGeI3musNttDk2VWvL9LvNPgVo36mn9PFp_6eu2W9SLKM0bwF38bdImkqLQEC_5eN-GffA2l79CXmaZRvBApvsznmP"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Rainware</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">5" K-Style Aluminum Gutter</h4><p class="font-body-sm text-body-sm text-text-muted">16 ft length • White / Brown / Charcoal</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$41.05</span><span class="font-body-sm text-body-sm text-text-muted">/ length</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Heavy duty aluminum gutter hanger clips" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSn8AijHMAlPSAC-8b7Gyta6rqWmAGNRkj7NAkTy57BI73iHL7czilWigIMfO8W1LSyNID8UAHR-oxgIEprQb9qM2s5lEiJgqTUuIzsNwuigea8GErebW3WFNuCq84SIRZmRLrQOttwv2ojDFHOhfBH_isNnsm2Un74VgT0gQLn6v13w5DTPmJdUyYoNk2kLjoD1qzAMfyJ_oNPM1rAqb8ALLtfs75QV-17jdPP7wRLS4XJ3_fiL3b"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Fasteners</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Premium Gutter Hangers</h4><p class="font-body-sm text-body-sm text-text-muted">Heavy Duty Clip • 500 / Box</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$149.75</span><span class="font-body-sm text-body-sm text-text-muted">/ box</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Fluted aluminum 2 by 3 style B gutter downspout elbow connector" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2kTHFh2lN8UeArKZBTH4epQe-i72bbxoQ-wR12yKNYuT9LreErxEs7CETao05IqtZxbZ8Y9eqNdCyXFQ1kzuuV3y0zpjvbanCgDeVAJpuszgLZEu7410YdE1P8KsyqIBGW_vj3B7erJG0NqNjaZm9-6VpL77HVWqh32Pz4f3makqMpQFxLwj_w51556G_yqmkFkbXnbw-rqFFvBQex4Abgnq6lOD7C6c4O6OtDxCkf2S0WcE2VQIv"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Rainware</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">2x3 B Gutter Elbow</h4><p class="font-body-sm text-body-sm text-text-muted">Aluminum Fluted • Multiple Colors</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$1.89</span><span class="font-body-sm text-body-sm text-text-muted">each</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Micro mesh stainless steel gutter leaf guard screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIpll8A-NudYGAn9lWiSt5LFqZ-6kCn1kgkMThvV4vfBhwiDBlcM28Cs5xC7S3K1I6Ul-h3_eXBc87nmIFv_KKV2D-ieGdazLrsVLNm67-iYp0LTcr61iC5jgVtK3rAEHhPgyeucvLyWOLS_CrHJFVnUCYZ3FG_nFCWfU98I2FAgTegFUdEco0jjTZUcmL0jgHsLi1Yao7a2qaKBQDS2Sy-4RwtWVFq_oWZfe_QGPX0KliBPFP2jvt"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Accessories</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Gutter Leaf Protector</h4><p class="font-body-sm text-body-sm text-text-muted">Stainless Micro-Mesh • 4 ft Sections</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$19.85</span><span class="font-body-sm text-body-sm text-text-muted">each</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Tremco 830 thermoplastic sealant cartridge tube" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpp7e1GjzfY8R_5Nipc5oiqniRQpexNQZmNacr5Kivn1uJvDpHAwQ8SGOsFrsY8OnOSrdaSYgQg0J1rp32FurNuJJ_rxvXW7yKz8iiytroh8vC7IldiRoaFSsY6meNHeDym7qNGFkapwY7M0Uy6JVsEQULhKUs6RdS6Nv-JS2--9n0nCn11eiyccGv_-LrUtoEnEv3m2QpA1IXFcnr2hPvIaNRze7agM3tNCwcv0m3ist_iPuFQhqa"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Sealants</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Tremco 830 High-Performance Sealant</h4><p class="font-body-sm text-body-sm text-text-muted">300 ml Cartridge • All Weather</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$8.50</span><span class="font-body-sm text-body-sm text-text-muted">each</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Heavy gauge aluminum leaf catcher cleanout outlet box fitting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwEkiv1tj456zjkao6ktvnGm9rDrycS2I0_UMUhp9-Vp8zj2bs5wjmb38SN68PgyIndxlS-M9Yz3m3ci1qYkH9dICYNUAl4fa3AJEu_ahZZYtLl35hZHOTH5PS_PVIVOPRz0sH1i1pAxbzXwcPHH0yuNWiQbk2LxUtuvuQsOtxxquee5yIPjrGQYwOvXpzYDUjgfr-gRk74Mlo1qYJsFVhcdcGBT97SVsOJEJzigOgR4Z9BLMnQ_x_"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Rainware</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Leaf Catcher Cleanout Outlets</h4><p class="font-body-sm text-body-sm text-text-muted">Heavy Gauge Aluminum • Removable Screen</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$22.50</span><span class="font-body-sm text-body-sm text-text-muted">each</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="James Hardie vertical siding sheet panels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv8Pr7gHrI47mHztyZ91jS2lcvcxtI0jAkU0Xa_JxcbMa-6gbv5rvsZPeQbnAe1NjoN5LNrv6S8q7VjjKVkdRbZBbuhT7gYzSLcbYeIh9JDRY0cq1L0ckvlpZeIgFrVxVgMh-PR6bs1aGLsWefyLkqIuPMuMahzAkm0BwHpSRlNyVtpW15te72k-jqtwcReuFIi7nDCX-KJdrdrdgkwPrY6zUnjTwdFduDbxS-5A_ZEHGJ1FFsA1VR"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Siding</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">HardiePanel Vertical Siding</h4><p class="font-body-sm text-body-sm text-text-muted">4x8 ft Smooth &amp; Cedar • HZ5 Engineered</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$58.20</span><span class="font-body-sm text-body-sm text-text-muted">/ sheet</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div><div class="flex flex-col bg-surface-card rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border-subtle"><div class="relative h-48 bg-surface-container-low flex items-center justify-center p-space-md"><img class="max-h-full object-contain" data-alt="Rockwool Comfortbatt R22 stone wool insulation batts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqrnglk9P0VWvjzrCcyCGl4mlIevBgAU140hnG4JVstOzCrNXllPcedMXbFxNy4k81VBXDdImuNYQ1yrglKp7SR-Z-HPxg_GqpUF-r-pP79nVgU6XZcZPY_3WHmUo_TZs_qImZRSZFcvnkPVlgXa8rYqsnodho0CH4bHuTVN-ca3fw0xt5qFewB3A3Q_mY_aO_KF45JqQQj4lY1806bTAly9sQytpRhnzCAvSkFkklYE1LuXjIsJCn"></div><div class="p-space-md flex flex-col flex-1 justify-between gap-space-md"><div class="flex flex-col gap-1.5"><span class="font-label-technical text-label-technical uppercase text-primary font-bold">Insulation</span><h4 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Rockwool Comfortbatt R22</h4><p class="font-body-sm text-body-sm text-text-muted">Thermal Batt • 2x6 Wood Framing</p><div class="pt-2 flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-text-primary font-bold">$64.50</span><span class="font-body-sm text-body-sm text-text-muted">/ bag</span></div></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Product</a></div></div></div></div></section>
+<!-- 4. CONTRACTOR / WHOLESALE SECTION (Deep Navy Blueprint Minimalist) -->
+<section class="w-full py-space-xl bg-inverse-surface text-inverse-on-surface"><div class="max-w-7xl mx-auto px-margin"><div class="flex flex-col lg:flex-row gap-space-xl items-start justify-between"><div class="flex flex-col gap-space-md max-w-2xl"><div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-primary/20 text-inverse-primary font-label-technical text-label-technical font-bold uppercase tracking-widest">FOR CONTRACTORS &amp; TRADES</div><h2 class="font-headline-lg text-headline-lg text-surface-container-lowest tracking-tight">BIGGER ORDERS. BETTER PRICING.</h2><p class="font-body-lg text-body-lg text-outline-variant">Special pricing is available for contractors, account holders and bulk orders. Contact us with your material list and we'll help with pricing and availability.</p><div class="flex flex-wrap items-center gap-space-md pt-2"><a class="inline-flex items-center justify-center px-space-lg py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg uppercase tracking-wide transition-all shadow-md" data-path="contractor-pricing" href="#">Request Contractor Pricing</a><a class="inline-flex items-center justify-center px-space-lg py-3 rounded-lg bg-surface-container-lowest text-text-primary hover:bg-surface-container-high font-label-lg text-label-lg uppercase tracking-wide transition-all" data-path="request-a-quote" href="#">Send Material List</a></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md w-full lg:max-w-xl"><div class="p-space-md rounded-lg bg-surface-card/5 backdrop-blur-sm flex flex-col gap-2 shadow-sm border border-surface-variant/20"><div class="w-10 h-10 rounded bg-inverse-primary/10 text-inverse-primary flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">verified_user</span></div><h4 class="font-headline-sm text-headline-sm text-surface-container-lowest">Contractor Pricing</h4><p class="font-body-sm text-body-sm text-outline-variant leading-relaxed">Special pricing for trade and account customers.</p></div><div class="p-space-md rounded-lg bg-surface-card/5 backdrop-blur-sm flex flex-col gap-2 shadow-sm border border-surface-variant/20"><div class="w-10 h-10 rounded bg-inverse-primary/10 text-inverse-primary flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">inventory_2</span></div><h4 class="font-headline-sm text-headline-sm text-surface-container-lowest">Bulk Discounts</h4><p class="font-body-sm text-body-sm text-outline-variant leading-relaxed">Ask about pricing for larger material orders.</p></div><div class="p-space-md rounded-lg bg-surface-card/5 backdrop-blur-sm flex flex-col gap-2 shadow-sm border border-surface-variant/20"><div class="w-10 h-10 rounded bg-inverse-primary/10 text-inverse-primary flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">support_agent</span></div><h4 class="font-headline-sm text-headline-sm text-surface-container-lowest">Personal Service</h4><p class="font-body-sm text-body-sm text-outline-variant leading-relaxed">Call or email us directly for pricing and product information.</p></div></div></div></div></section>
+<!-- 5. DELIVERY SECTION (Split Layout) -->
+<section class="w-full py-space-xl bg-surface"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center"><div class="lg:col-span-6 flex flex-col gap-space-md"><div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-primary font-label-technical text-label-technical font-bold uppercase tracking-wider">FREE LOCAL DELIVERY</div><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">MATERIALS DELIVERED TO YOUR HOME OR JOB SITE.</h2><p class="font-body-lg text-body-lg text-text-muted">Free delivery is available throughout our service area. Contact us to confirm delivery availability for your order.</p><div class="flex flex-col gap-2 pt-2"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Delivery Areas:</span><div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Chilliwack</span><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Abbotsford</span><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Mission</span><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Surrey</span><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Hope</span><span class="px-3 py-1 rounded-lg bg-surface-card shadow-sm font-label-technical text-label-technical text-text-primary font-semibold border border-border-subtle">Vancouver</span><span class="px-3 py-1 rounded-lg bg-surface-container font-label-technical text-label-technical text-primary font-bold">Surrounding Areas</span></div></div><div class="flex flex-wrap items-center gap-space-md pt-space-xs"><a class="inline-flex items-center justify-center px-space-md py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg uppercase tracking-wide transition-all shadow-sm" data-path="delivery-areas" href="#">Ask About Delivery</a><a class="inline-flex items-center gap-2 text-text-primary hover:text-primary font-label-lg text-label-lg font-semibold" href="tel:2368080340"><span class="material-symbols-outlined text-[20px] text-primary">call</span>(236) 808-0340</a></div></div><div class="lg:col-span-6 flex flex-col gap-space-sm"><div class="w-full h-80 rounded-xl overflow-hidden bg-cover bg-center shadow-lg relative" data-location="Chilliwack, BC, Canada" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAI9QgAd9CJZYQL8uEolR5fH20K8G0zjTl1prvyiDLfg4UCPKCznMewMQUNUeQzkRoWUuXFA0CrONqTsGUXU_iWpXxYAjE3GgWTMdiF49imN6hQdKHXCa_4n2ETQWRbWirWGPZ_xsoDAVBsX6x_NMRD-cSj0d4kMeX9XcqJBxoxZELaKDFn9odqXv_-ExU3_utfMMqm30z7vYZP14T7tnraG6tKGU_DDtjWiUpOAWtz99LyPbB2KBRE')"><div class="absolute inset-0 bg-text-primary/20"></div><div class="absolute bottom-4 left-4 right-4 bg-surface-card/95 backdrop-blur-sm p-space-md rounded-lg shadow-md flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">location_on</span></div><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-muted">Distribution Hub</span><span class="font-headline-sm text-headline-sm text-text-primary">#207, 7990 Lickman Rd, Chilliwack</span></div></div></div></div></div></div></div></section>
+<!-- 6. WHY CHOOSE AROMA (4 Clean Benefit Cards) -->
+<section class="w-full py-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="text-center max-w-2xl mx-auto flex flex-col gap-1"><span class="font-label-technical text-label-technical uppercase tracking-widest text-primary font-bold">WHY CHOOSE AROMA</span><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">BUILDING SUPPLIES MADE SIMPLE.</h2></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md"><div class="p-space-lg rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm border border-border-subtle"><div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">request_quote</span></div><h3 class="font-headline-sm text-headline-sm text-text-primary">Competitive Pricing</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Quality materials at competitive retail and wholesale prices.</p></div><div class="p-space-lg rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm border border-border-subtle"><div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">engineering</span></div><h3 class="font-headline-sm text-headline-sm text-text-primary">Retail &amp; Wholesale</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Serving homeowners, contractors and trades.</p></div><div class="p-space-lg rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm border border-border-subtle"><div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">local_shipping</span></div><h3 class="font-headline-sm text-headline-sm text-text-primary">Local Delivery</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Delivery available to homes and job sites throughout the service area.</p></div><div class="p-space-lg rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm border border-border-subtle"><div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">percent</span></div><h3 class="font-headline-sm text-headline-sm text-text-primary">Bulk Discounts</h3><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Special pricing available for account holders and larger orders.</p></div></div></div></section>
+<!-- 7. CURRENT DEALS / PROMOTIONS -->
+<section class="w-full py-space-xl bg-surface"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm"><div class="flex flex-col gap-1"><span class="font-label-technical text-label-technical uppercase tracking-widest text-primary font-bold">SPECIAL OFFERS</span><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">CURRENT DEALS</h2><p class="font-body-md text-body-md text-text-muted">Check out our latest specials on building materials.</p></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-space-md"><div class="p-space-md rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md relative overflow-hidden border border-border-subtle"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-badge-red text-on-tertiary font-label-technical text-label-technical font-bold uppercase tracking-wider">SALE</span></div><h4 class="font-headline-sm text-headline-sm text-text-primary pt-2">Full Pallet Gutter Coil • 0.027 Commercial Grade</h4><p class="font-body-sm text-body-sm text-text-muted">Select standard colors (Pure White, Commercial Brown, Iron Ore).</p></div><div class="pt-space-sm flex flex-col gap-3"><div class="flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-badge-red font-bold">$189.00</span><span class="font-body-sm text-body-sm text-text-muted line-through">$219.00</span><span class="font-body-sm text-body-sm text-text-muted">/ roll</span></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Deal</a></div></div><div class="p-space-md rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md relative overflow-hidden border border-border-subtle"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-badge-red text-on-tertiary font-label-technical text-label-technical font-bold uppercase tracking-wider">SALE</span></div><h4 class="font-headline-sm text-headline-sm text-text-primary pt-2">Tremco 830 Case Lots • Box of 30 Tubes</h4><p class="font-body-sm text-body-sm text-text-muted">High performance architectural thermoplastic sealant.</p></div><div class="pt-space-sm flex flex-col gap-3"><div class="flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-badge-red font-bold">$7.45</span><span class="font-body-sm text-body-sm text-text-muted line-through">$8.50</span><span class="font-body-sm text-body-sm text-text-muted">/ tube</span></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Deal</a></div></div><div class="p-space-md rounded-lg bg-surface-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md relative overflow-hidden border border-border-subtle"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-badge-red text-on-tertiary font-label-technical text-label-technical font-bold uppercase tracking-wider">SALE</span></div><h4 class="font-headline-sm text-headline-sm text-text-primary pt-2">Rockwool Comfortbatt R14 &amp; R22 Bundles</h4><p class="font-body-sm text-body-sm text-text-muted">Thermal stone wool insulation packs for standard framing.</p></div><div class="pt-space-sm flex flex-col gap-3"><div class="flex items-baseline gap-2"><span class="font-headline-md text-headline-md text-badge-red font-bold">$57.95</span><span class="font-body-sm text-body-sm text-text-muted line-through">$64.50</span><span class="font-body-sm text-body-sm text-text-muted">/ bag</span></div><a class="w-full py-2.5 text-center rounded bg-primary-container hover:bg-primary text-on-primary font-label-technical text-label-technical font-bold uppercase transition-colors shadow-sm" data-path="product-catalog" href="#">View Deal</a></div></div></div></div></section>
+<!-- 8. ABOUT SECTION (Local Building Supply Partner Story) -->
+<section class="w-full py-space-xl"><div class="max-w-7xl mx-auto px-margin"><div class="p-space-xl rounded-xl bg-surface-card shadow-md border border-border-subtle"><div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center"><div class="lg:col-span-7 flex flex-col gap-space-md"><div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-primary font-label-technical text-label-technical font-bold uppercase tracking-wider">ABOUT AROMA</div><h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">YOUR LOCAL BUILDING SUPPLY PARTNER.</h2><p class="font-body-md text-body-md text-text-muted leading-relaxed">Aroma Building Supplies serves contractors, trades and homeowners with quality building materials at competitive prices. Visit us in Chilliwack or contact our team for product information, bulk pricing and delivery.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-2"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-[24px]">location_on</span><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Location</span><span class="font-body-sm text-body-sm text-text-muted">#207, 7990 Lickman Rd, Chilliwack, BC</span></div></div><div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-[24px]">schedule</span><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-primary font-bold">Operating Hours</span><span class="font-body-sm text-body-sm text-text-muted">Mon–Sat: 7:00 AM – 4:00 PM</span><span class="font-body-sm text-body-sm text-text-muted">Sunday: Closed</span></div></div></div></div><div class="lg:col-span-5 flex flex-col gap-3"><div class="rounded-lg overflow-hidden shadow-md h-72 bg-surface-container relative"><img class="w-full h-full object-cover" data-alt="Modern building supply counter showroom on Lickman Road" src="images/about-customer-service.png"><div class="absolute bottom-3 left-3 bg-surface-card/90 backdrop-blur-sm px-3 py-1 rounded text-label-technical font-label-technical text-text-primary font-bold uppercase">Customer Counter &amp; Yard</div></div></div></div></div></div></section>
+<!-- 9. FINAL CTA SECTION (Strong Construction Blue Banner) -->
+<section class="w-full py-space-xl bg-primary-container text-on-primary"><div class="max-w-7xl mx-auto px-margin"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col gap-2 max-w-2xl text-center md:text-left"><span class="font-label-technical text-label-technical uppercase tracking-widest text-primary-fixed-dim font-bold">READY TO GET STARTED?</span><h2 class="font-headline-lg text-headline-lg text-on-primary font-bold tracking-tight">NEED MATERIALS FOR YOUR NEXT PROJECT?</h2><p class="font-body-lg text-body-lg text-surface-container-low">Tell us what you're looking for and we'll help with pricing, availability and delivery.</p></div><div class="flex flex-wrap items-center justify-center gap-space-md"><a class="inline-flex items-center justify-center px-space-xl py-3.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low text-text-primary font-label-lg text-label-lg uppercase tracking-wider font-bold transition-all shadow-md" data-path="request-a-quote" href="#">Request a Quote</a><a class="inline-flex items-center gap-2 px-space-lg py-3.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider font-bold transition-all shadow-sm" href="tel:2368080340"><span class="material-symbols-outlined text-[20px]">call</span>Call (236) 808-0340</a></div></div></div></section>
+</div></main><footer class="w-full bg-surface-card border-t border-border-subtle pt-space-xl pb-space-lg"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl pb-space-xl border-b border-border-subtle"><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="Aroma Building Supplies Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WYGwMT05WJpWv4xCFbUKQl5TVBom731NtKzaeQdk6g_QTGLy0oYbAJbH1SUX2uI7exwM0ZK2iK1qmkkA_T-85vASU2le8Pbvpp6bF5yy2g0TL9vFRY5jVj9BynelzWGgfn-v3DHSgUQqXD1hysw1g9lBchK-az5evpQi4_DVMvMYwt7B46nd1_MqVyMz6lSQSVVjosN-XmOo_R6xd-31UdeYpvhHm2syjLoytVaj62-Wv3lhN34l6JEA"></div><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Building materials for homeowners, contractors and trades throughout the Lower Mainland.</p></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Products</h3><ul class="flex flex-col gap-2 font-body-sm text-body-sm text-text-muted"><li class=""><a class="hover:text-primary transition-colors" data-path="rainware" href="#">Rainware</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="exterior" href="#">Exterior</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="roofing" href="#">Roofing</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="deck-vinyl" href="#">Deck Vinyl</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="insulation" href="#">Insulation</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="adhesives-and-sealants" href="#">Adhesives &amp; Sealants</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Quick Links</h3><ul class="flex flex-col gap-2 font-body-sm text-body-sm text-text-muted"><li class=""><a class="hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="contractor-pricing" href="#">Contractor Pricing</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="delivery-areas" href="#">Delivery</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="request-a-quote" href="#">Request a Quote</a></li><li class=""><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Contact</h3><div class="flex flex-col gap-2.5 font-body-sm text-body-sm text-text-muted"><div><span class="block text-text-primary font-medium">Phone:</span><a class="hover:text-primary font-medium text-text-primary transition-colors" href="tel:2368080340">(236) 808-0340</a></div><div><span class="block text-text-primary font-medium">Email:</span><a class="hover:text-primary transition-colors" href="mailto:info@aromabuildingsupplies.com">info@aromabuildingsupplies.com</a></div><div><span class="block text-text-primary font-medium">Address:</span><span class="">#207, 7990 Lickman Rd, Chilliwack, BC</span></div><div><span class="block text-text-primary font-medium">Hours:</span><span class="">Mon–Sat: 7:00 AM – 4:00 PM</span></div></div></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-text-muted"><div class="">© 2025 Aroma Building Supplies. All rights reserved.</div><div class="flex items-center gap-space-md text-label-technical font-label-technical uppercase"><a class="hover:text-primary transition-colors" data-path="contractor-terms" href="#">Contractor Terms</a><a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-primary transition-colors" data-path="delivery-policy" href="#">Delivery Policy</a></div></div></div></footer>
+
+<script>
+  document.querySelectorAll('[data-path="roofing"]').forEach((item) => {
+    const listItem = item.closest('li');
+    (listItem || item).remove();
+  });
+
+  document.querySelectorAll('[data-path="product-catalog"]').forEach((link) => {
+    link.href = 'products.html';
+  });
+
+  const featuredProductIndexes = [0, 1, 2, 3, 8, 4, 5, 7];
+  [...document.querySelectorAll('a[data-path="product-catalog"]')]
+    .filter((link) => link.textContent.trim().toLowerCase() === 'view product')
+    .forEach((link, index) => {
+      if (featuredProductIndexes[index] !== undefined) {
+        link.href = `product.html?product=${featuredProductIndexes[index]}`;
+      }
+    });
+
+  document.querySelectorAll('[data-path="request-a-quote"]').forEach((link) => {
+    link.href = 'quote.html';
+  });
+
+  const pageLinks = {
+    'contractor-pricing': 'contractor-pricing.html',
+    'delivery-areas': 'delivery.html',
+    'about-us': 'about.html',
+    'contact': 'contact.html'
+  };
+  Object.entries(pageLinks).forEach(([path, destination]) => {
+    document.querySelectorAll(`[data-path="${path}"]`).forEach((link) => {
+      link.href = destination;
+    });
+  });
+
+  const catalogueCategories = ['rainware', 'exterior', 'deck-vinyl', 'insulation', 'adhesives-and-sealants'];
+  catalogueCategories.forEach((category) => {
+    document.querySelectorAll(`[data-path="${category}"]`).forEach((link) => {
+      link.href = `products.html?category=${category}`;
+    });
+  });
+
+  const homepageSections = document.querySelectorAll('main section');
+  if (homepageSections[3]) homepageSections[3].id = 'contractor';
+  if (homepageSections[4]) homepageSections[4].id = 'delivery';
+  if (homepageSections[7]) homepageSections[7].id = 'about';
+
+  const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (textWalker.nextNode()) textNodes.push(textWalker.currentNode);
+  textNodes.forEach((node) => {
+    node.nodeValue = node.nodeValue
+      .replace(/Free Local Delivery/g, 'Free Delivery')
+      .replace(/Local Delivery/g, 'Free Delivery');
+  });
+
+  document.querySelectorAll('span').forEach((label) => {
+    const labelText = label.textContent.trim();
+    if (labelText === 'Location') {
+      label.closest('.flex.items-start')?.remove();
+    }
+    if (labelText === 'Address:') {
+      label.parentElement?.remove();
+    }
+  });
+
+  const aboutCopy = [...document.querySelectorAll('p')].find((paragraph) =>
+    paragraph.textContent.includes('Visit us in Chilliwack')
+  );
+  if (aboutCopy) {
+    aboutCopy.textContent = 'Aroma Building Supplies serves contractors, trades and homeowners with quality building materials at competitive prices. Contact our team for product information, bulk pricing, free delivery and availability.';
+  }
+
+  const serviceMap = document.querySelector('[data-location]');
+  if (serviceMap) {
+    serviceMap.dataset.location = 'Fraser Valley and Lower Mainland delivery areas';
+    const mapLabel = serviceMap.querySelector('.absolute.bottom-4');
+    if (mapLabel) {
+      mapLabel.innerHTML = '<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">local_shipping</span></div><div class="flex flex-col"><span class="font-label-technical text-label-technical uppercase tracking-wider text-text-muted">Free Delivery Areas</span><span class="font-headline-sm text-headline-sm text-text-primary">Fraser Valley &amp; Lower Mainland</span></div></div>';
+    }
+  }
+
+  document.querySelectorAll('img[data-alt*="Lickman Road"]').forEach((image) => {
+    image.dataset.alt = 'Aroma Building Supplies customer counter and showroom';
+  });
+</script>
+<script>
+  const heroSection = document.querySelector('main section:first-of-type');
+  if (heroSection) {
+    const heroGrid = heroSection.querySelector('.grid.grid-cols-1.lg\\:grid-cols-12');
+    const heroCopy = heroGrid?.firstElementChild;
+    const heroMedia = heroGrid?.lastElementChild;
+    const slideImages = [
+      'images/hero-warehouse-yard.png',
+      'images/hero-contractor-delivery.png',
+      'images/hero-showroom-aisle.png'
+    ];
+    const heroImage = slideImages[0];
+
+    heroSection.classList.add('hero-slideshow');
+    heroCopy?.classList.add('hero-copy');
+    heroMedia?.remove();
+
+    slideImages.forEach((imageUrl, index) => {
+      const slide = document.createElement('div');
+      slide.className = `hero-slide${index === 0 ? ' is-active' : ''}`;
+      slide.setAttribute('aria-hidden', 'true');
+      const slideImage = document.createElement('img');
+      slideImage.src = imageUrl;
+      slideImage.alt = '';
+      slideImage.decoding = 'async';
+      slideImage.addEventListener('error', () => {
+        if (slideImage.src !== heroImage) slideImage.src = heroImage;
+      });
+      slide.append(slideImage);
+      heroSection.prepend(slide);
+    });
+
+    const overlay = document.createElement('div');
+    overlay.className = 'hero-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    heroSection.append(overlay);
+
+    if (slideImages.length > 1) {
+      const slides = [...heroSection.querySelectorAll('.hero-slide')];
+      let activeSlide = 0;
+
+      const showSlide = (nextIndex) => {
+        slides[activeSlide].classList.remove('is-active');
+        activeSlide = nextIndex;
+        slides[activeSlide].classList.add('is-active');
+      };
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setInterval(() => {
+          showSlide((activeSlide + 1) % slides.length);
+        }, 5500);
+      }
+    }
+  }
+</script>
+<script src="image-fallback.js"></script>
+</body></html>

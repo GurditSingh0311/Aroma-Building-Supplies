@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details | Aroma Building Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="site-pages.css">
+  <style>
+    .product-detail { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr); gap:64px; align-items:start; }
+    .product-gallery { display:grid; place-items:center; min-height:520px; padding:42px; border:1px solid var(--line); border-radius:8px; background:white; }
+    .product-gallery img { width:100%; max-height:470px; object-fit:contain; }
+    .product-info { position:sticky; top:138px; }
+    .breadcrumbs { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:24px; color:var(--muted); font-size:14px; }
+    .breadcrumbs .material-symbols-outlined { font-size:17px; }
+    .product-info h1 { margin:10px 0 14px; font:700 clamp(34px,4vw,52px)/1.06 "Space Grotesk",sans-serif; letter-spacing:-.035em; }
+    .product-lead { margin:0; color:var(--muted); font-size:18px; line-height:1.65; }
+    .product-price { display:flex; align-items:baseline; gap:8px; margin:28px 0 6px; font:700 34px/1 "Space Grotesk",sans-serif; }
+    .product-price small { color:var(--muted); font:500 15px "Work Sans",sans-serif; }
+    .availability { display:flex; align-items:center; gap:8px; color:#067647; font-size:14px; font-weight:600; }
+    .availability::before { content:""; width:8px; height:8px; border-radius:50%; background:#12b76a; }
+    .buy-row { display:grid; grid-template-columns:110px minmax(0,1fr); gap:10px; margin-top:26px; }
+    .buy-row input { width:100%; min-height:50px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; outline:none; }
+    .buy-row input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(0,122,191,.1); }
+    .product-notice { display:none; margin-top:14px; padding:12px 14px; border-radius:4px; background:#ecfdf3; color:#067647; font-weight:600; }
+    .product-notice.show { display:block; }
+    .quick-points { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:30px; padding-top:24px; border-top:1px solid var(--line); }
+    .quick-point { padding:0 16px; border-right:1px solid var(--line); }
+    .quick-point:first-child { padding-left:0; }
+    .quick-point:last-child { border:0; padding-right:0; }
+    .quick-point span { display:block; margin-bottom:6px; color:var(--brand); font-size:24px; }
+    .quick-point strong { display:block; font:700 13px/1.35 "Space Grotesk",sans-serif; }
+    .quick-point small { display:block; margin-top:4px; color:var(--muted); line-height:1.45; }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr); gap:54px; }
+    .detail-copy h2,.spec-panel h2 { margin:0 0 18px; font:700 30px/1.15 "Space Grotesk",sans-serif; }
+    .detail-copy p { color:var(--muted); font-size:17px; line-height:1.75; }
+    .feature-list { display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; margin:28px 0 0; padding:0; list-style:none; }
+    .feature-list li { display:flex; gap:10px; color:var(--muted); line-height:1.5; }
+    .feature-list .material-symbols-outlined { color:var(--brand); font-size:21px; }
+    .spec-panel { padding:28px; border:1px solid var(--line); border-radius:7px; background:white; }
+    .spec-row { display:flex; justify-content:space-between; gap:22px; padding:14px 0; border-bottom:1px solid var(--line); }
+    .spec-row:last-child { border:0; }
+    .spec-row span { color:var(--muted); }
+    .spec-row strong { text-align:right; font-family:"Space Grotesk",sans-serif; }
+    .related-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .related-card { overflow:hidden; border:1px solid var(--line); border-radius:7px; background:white; }
+    .related-card img { width:100%; height:210px; padding:20px; object-fit:contain; background:#f8fafc; }
+    .related-card div { padding:20px; }
+    .related-card h3 { margin:5px 0 12px; font:700 19px/1.3 "Space Grotesk",sans-serif; }
+    .related-card a { color:var(--brand-dark); font:700 12px "Space Grotesk",sans-serif; text-transform:uppercase; }
+    @media(max-width:940px){.product-detail,.detail-grid{grid-template-columns:1fr}.product-info{position:static}.product-gallery{min-height:420px}.related-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.product-detail{gap:34px}.product-gallery{min-height:310px;padding:24px}.quick-points{grid-template-columns:1fr}.quick-point,.quick-point:first-child,.quick-point:last-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.quick-point:last-child{border-bottom:0}.feature-list,.related-grid{grid-template-columns:1fr}.buy-row{grid-template-columns:90px minmax(0,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container topbar-inner"><span>Free Delivery Available</span><div class="topbar-right"><a href="tel:2368080340">Call: (236) 808-0340</a><span>|</span><span>Mon–Sat: 7:00 AM – 4:00 PM</span></div></div></div>
+  <header class="site-header"><div class="container header-inner"><a href="code.html"><img class="brand-logo" src="images/aroma-logo-transparent.png" alt="Aroma Building Supplies Logo"></a><nav class="nav"><a href="code.html">Home</a><a class="active" href="products.html">Products</a><a href="contractor-pricing.html">Contractor Pricing</a><a href="delivery.html">Delivery</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav><div class="header-actions"><a class="phone-link" href="tel:2368080340">(236) 808-0340</a><a id="quote-link" class="button button-primary" href="quote.html">My Quote (0)</a></div></div></header>
+  <main>
+    <section class="section section-white">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="code.html">Home</a><span class="material-symbols-outlined">chevron_right</span><a href="products.html">Products</a><span class="material-symbols-outlined">chevron_right</span><span id="breadcrumb-product">Product Details</span></nav>
+        <div id="product-content" class="product-detail">
+          <div class="product-gallery"><img id="product-image" src="images/product-placeholder.svg" alt=""></div>
+          <div class="product-info">
+            <span id="product-category" class="eyebrow"></span>
+            <h1 id="product-name">Product Details</h1>
+            <p id="product-details" class="product-lead"></p>
+            <div class="product-price"><span id="product-price"></span><small id="product-unit"></small></div>
+            <div class="availability">Contact us to confirm current availability</div>
+            <div class="buy-row"><label><span style="position:absolute;left:-9999px">Quantity</span><input id="product-quantity" type="number" min="1" max="9999" value="1" inputmode="numeric"></label><button id="add-product" class="button button-primary" type="button"><span class="material-symbols-outlined">add</span>Add to Quote</button></div>
+            <div id="product-notice" class="product-notice" role="status"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="button button-secondary" href="products.html">Continue Browsing</a><a class="button button-dark" href="quote.html">Review Quote</a></div>
+            <div class="quick-points"><div class="quick-point"><span class="material-symbols-outlined">sell</span><strong>Contractor Pricing</strong><small>Volume pricing available.</small></div><div class="quick-point"><span class="material-symbols-outlined">local_shipping</span><strong>Free Delivery</strong><small>Available in our service area.</small></div><div class="quick-point"><span class="material-symbols-outlined">support_agent</span><strong>Product Support</strong><small>Ask our team about compatibility.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container detail-grid">
+        <div class="detail-copy"><span class="eyebrow">Product Information</span><h2>About This Product</h2><p id="long-description"></p><ul id="feature-list" class="feature-list"></ul></div>
+        <aside class="spec-panel"><span class="eyebrow">At a Glance</span><h2>Details</h2><div id="spec-list"></div></aside>
+      </div>
+    </section>
+    <section class="section section-soft"><div class="container"><div class="section-heading"><span class="eyebrow">You May Also Need</span><h2>Related Products</h2><p>Explore more materials from the same category.</p></div><div id="related-products" class="related-grid"></div></div></section>
+  </main>
+  <section class="cta"><div class="container cta-inner"><div><h2>Need help choosing materials?</h2><p>Tell us about your project and our team will help with quantities, compatibility and pricing.</p></div><a class="button button-secondary" href="contact.html">Contact Our Team</a></div></section>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><img class="footer-logo" src="images/aroma-logo-transparent.png" alt="Aroma Building Supplies"><p style="color:var(--muted);line-height:1.6">Building materials for homeowners, contractors and trades throughout the Lower Mainland.</p></div><div><h3 class="footer-title">Products</h3><div class="footer-links"><a href="products.html">All Products</a><a href="products.html?category=rainware">Rainware</a><a href="products.html?category=exterior">Exterior</a><a href="products.html?category=insulation">Insulation</a></div></div><div><h3 class="footer-title">Company</h3><div class="footer-links"><a href="about.html">About Us</a><a href="contractor-pricing.html">Contractor Pricing</a><a href="delivery.html">Delivery</a><a href="contact.html">Contact</a></div></div><div><h3 class="footer-title">Contact</h3><div class="footer-links"><a href="tel:2368080340">(236) 808-0340</a><a href="mailto:info@aromabuildingsupplies.com">info@aromabuildingsupplies.com</a><span>Mon–Sat: 7:00 AM – 4:00 PM</span></div></div></div><div class="footer-bottom">© 2026 Aroma Building Supplies. All rights reserved.</div></div></footer>
+  <script>
+    const products = [
+      {name:'5" K-Style Aluminum Gutter',category:'rainware',label:'Rainware',details:'16 ft length • White, Brown and Charcoal',price:'$41.05',unit:'/ length',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuD58H-utWf1VNwaoLzm6nX6WmWWblpsL1VWi-Yadhnf9puf1C5hYQEJAwfzUZgrQ7lRepINuNdaBzQbmkoQaLc624d9Vj1m5PeCPsOd6OCamu59NUQYgin_JbPBh_1RTFBrOsAaCNchK0HK3fUyXFbzC0zr0dRGeI3musNttDk2VWvL9LvNPgVo36mn9PFp_6eu2W9SLKM0bwF38bdImkqLQEC_5eN-GffA2l79CXmaZRvBApvsznmP'},
+      {name:'Premium Gutter Hangers',category:'rainware',label:'Rainware',details:'Heavy Duty Clip • 500 per box',price:'$149.75',unit:'/ box',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuDSn8AijHMAlPSAC-8b7Gyta6rqWmAGNRkj7NAkTy57BI73iHL7czilWigIMfO8W1LSyNID8UAHR-oxgIEprQb9qM2s5lEiJgqTUuIzsNwuigea8GErebW3WFNuCq84SIRZmRLrQOttwv2ojDFHOhfBH_isNnsm2Un74VgT0gQLn6v13w5DTPmJdUyYoNk2kLjoD1qzAMfyJ_oNPM1rAqb8ALLtfs75QV-17jdPP7wRLS4XJ3_fiL3b'},
+      {name:'2x3 B Gutter Elbow',category:'rainware',label:'Rainware',details:'Aluminum fluted • Multiple colors',price:'$1.89',unit:'each',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuD2kTHFh2lN8UeArKZBTH4epQe-i72bbxoQ-wR12yKNYuT9LreErxEs7CETao05IqtZxbZ8Y9eqNdCyXFQ1kzuuV3y0zpjvbanCgDeVAJpuszgLZEu7410YdE1P8KsyqIBGW_vj3B7erJG0NqNjaZm9-6VpL77HVWqh32Pz4f3makqMpQFxLwj_w51556G_yqmkFkbXnbw-rqFFvBQex4Abgnq6lOD7C6c4O6OtDxCkf2S0WcE2VQIv'},
+      {name:'Gutter Leaf Protector',category:'rainware',label:'Rainware',details:'Stainless micro-mesh • 4 ft sections',price:'$19.85',unit:'each',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuDIpll8A-NudYGAn9lWiSt5LFqZ-6kCn1kgkMThvV4vfBhwiDBlcM28Cs5xC7S3K1I6Ul-h3_eXBc87nmIFv_KKV2D-ieGdazLrsVLNm67-iYp0LTcr61iC5jgVtK3rAEHhPgyeucvLyWOLS_CrHJFVnUCYZ3FG_nFCWfU98I2FAgTegFUdEco0jjTZUcmL0jgHsLi1Yao7a2qaKBQDS2Sy-4RwtWVFq_oWZfe_QGPX0KliBPFP2jvt'},
+      {name:'Leaf Catcher Cleanout Outlets',category:'rainware',label:'Rainware',details:'Heavy gauge aluminum • Removable screen',price:'$22.50',unit:'each',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuCwEkiv1tj456zjkao6ktvnGm9rDrycS2I0_UMUhp9-Vp8zj2bs5wjmb38SN68PgyIndxlS-M9Yz3m3ci1qYkH9dICYNUAl4fa3AJEu_ahZZYtLl35hZHOTH5PS_PVIVOPRz0sH1i1pAxbzXwcPHH0yuNWiQbk2LxUtuvuQsOtxxquee5yIPjrGQYwOvXpzYDUjgfr-gRk74Mlo1qYJsFVhcdcGBT97SVsOJEJzigOgR4Z9BLMnQ_x_'},
+      {name:'HardiePanel Vertical Siding',category:'exterior',label:'Exterior',details:'4x8 ft Smooth and Cedar • HZ5 engineered',price:'$58.20',unit:'/ sheet',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuDv8Pr7gHrI47mHztyZ91jS2lcvcxtI0jAkU0Xa_JxcbMa-6gbv5rvsZPeQbnAe1NjoN5LNrv6S8q7VjjKVkdRbZBbuhT7gYzSLcbYeIh9JDRY0cq1L0ckvlpZeIgFrVxVgMh-PR6bs1aGLsWefyLkqIuPMuMahzAkm0BwHpSRlNyVtpW15te72k-jqtwcReuFIi7nDCX-KJdrdrdgkwPrY6zUnjTwdFduDbxS-5A_ZEHGJ1FFsA1VR'},
+      {name:'65 mil Deck Vinyl Membrane',category:'deck-vinyl',label:'Deck Vinyl',details:'Heavy-duty textured membrane • Multiple finishes',price:'Contact for pricing',unit:'',image:'images/deck-vinyl-membrane.png'},
+      {name:'Rockwool Comfortbatt R22',category:'insulation',label:'Insulation',details:'Thermal batt • 2x6 wood framing',price:'$64.50',unit:'/ bag',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuCqrnglk9P0VWvjzrCcyCGl4mlIevBgAU140hnG4JVstOzCrNXllPcedMXbFxNy4k81VBXDdImuNYQ1yrglKp7SR-Z-HPxg_GqpUF-r-pP79nVgU6XZcZPY_3WHmUo_TZs_qImZRSZFcvnkPVlgXa8rYqsnodho0CH4bHuTVN-ca3fw0xt5qFewB3A3Q_mY_aO_KF45JqQQj4lY1806bTAly9sQytpRhnzCAvSkFkklYE1LuXjIsJCn'},
+      {name:'Tremco 830 High-Performance Sealant',category:'adhesives-and-sealants',label:'Adhesives & Sealants',details:'300 ml cartridge • All weather',price:'$8.50',unit:'each',image:'https://lh3.googleusercontent.com/aida-public/AB6AXuCpp7e1GjzfY8R_5Nipc5oiqniRQpexNQZmNacr5Kivn1uJvDpHAwQ8SGOsFrsY8OnOSrdaSYgQg0J1rp32FurNuJJ_rxvXW7yKz8iiytroh8vC7IldiRoaFSsY6meNHeDym7qNGFkapwY7M0Uy6JVsEQULhKUs6RdS6Nv-JS2--9n0nCn11eiyccGv_-LrUtoEnEv3m2QpA1IXFcnr2hPvIaNRze7agM3tNCwcv0m3ist_iPuFQhqa'},
+      {name:'ABS 295 Construction Adhesive',category:'adhesives-and-sealants',label:'Adhesives & Sealants',details:'Professional construction adhesive',price:'Contact for pricing',unit:'',image:'images/abs-295-construction-adhesive.png'}
+    ];
+    const categoryDescriptions = {
+      rainware:'A practical rainwater-management component for residential and light-commercial exterior projects. Designed to integrate with common gutter systems and help create a clean, dependable installation.',
+      exterior:'A durable exterior building product selected for dependable performance, clean architectural results and straightforward installation on residential or commercial projects.',
+      'deck-vinyl':'A durable waterproofing solution for exterior decks and walking surfaces, available in multiple finishes to suit different project requirements.',
+      insulation:'Thermal insulation designed to improve comfort and energy performance while fitting common residential framing applications.',
+      'adhesives-and-sealants':'A professional-grade product for dependable bonding or sealing in demanding construction and exterior applications.'
+    };
+    const featuresByCategory = {
+      rainware:['Suitable for residential and light-commercial projects','Coordinates with standard rainware components','Multiple colours or configurations may be available','Built for dependable exterior performance'],
+      exterior:['Engineered for exterior applications','Clean architectural appearance','Suitable for new construction and renovations','Ask about matching trims and accessories'],
+      'deck-vinyl':['Heavy-duty waterproof membrane','Textured finishes available','Designed for exterior walking surfaces','Ask about trims, flashings and adhesives'],
+      insulation:['Designed for common framing sizes','Supports thermal and acoustic comfort','Suitable for renovation or new construction','Ask about coverage and quantity planning'],
+      'adhesives-and-sealants':['Professional construction performance','Easy cartridge or job-site application','Suitable for common building materials','Ask about substrate compatibility']
+    };
+    const requestedIndex = Number(new URLSearchParams(location.search).get('product'));
+    const productIndex = Number.isInteger(requestedIndex) && products[requestedIndex] ? requestedIndex : 0;
+    const product = products[productIndex];
+    document.title = `${product.name} | Aroma Building Supplies`;
+    document.querySelector('#product-image').src = product.image;
+    document.querySelector('#product-image').alt = product.name;
+    document.querySelector('#product-category').textContent = product.label;
+    document.querySelector('#product-name').textContent = product.name;
+    document.querySelector('#breadcrumb-product').textContent = product.name;
+    document.querySelector('#product-details').textContent = product.details;
+    document.querySelector('#product-price').textContent = product.price;
+    document.querySelector('#product-unit').textContent = product.unit;
+    document.querySelector('#long-description').textContent = categoryDescriptions[product.category];
+    document.querySelector('#feature-list').innerHTML = featuresByCategory[product.category].map(feature => `<li><span class="material-symbols-outlined">check_circle</span><span>${feature}</span></li>`).join('');
+    const detailParts = product.details.split(' • ');
+    const specs = [['Category',product.label],['Product',product.name],['Format',detailParts[0]],['Options',detailParts[1] || 'Contact our team'],['Pricing',`${product.price}${product.unit ? ` ${product.unit}` : ''}`]];
+    document.querySelector('#spec-list').innerHTML = specs.map(([label,value]) => `<div class="spec-row"><span>${label}</span><strong>${value}</strong></div>`).join('');
+    const related = products.map((item,index)=>({...item,index})).filter(item=>item.category===product.category&&item.index!==productIndex).slice(0,3);
+    if (!related.length) related.push(...products.map((item,index)=>({...item,index})).filter(item=>item.index!==productIndex).slice(0,3));
+    document.querySelector('#related-products').innerHTML = related.map(item=>`<article class="related-card"><a href="product.html?product=${item.index}"><img src="${item.image}" alt="${item.name}" loading="lazy"></a><div><span class="eyebrow">${item.label}</span><h3><a href="product.html?product=${item.index}">${item.name}</a></h3><a href="product.html?product=${item.index}">View Product →</a></div></article>`).join('');
+    let quote = {};
+    try { quote = JSON.parse(localStorage.getItem('aromaQuote') || '{}'); } catch { quote = {}; }
+    const updateQuoteLink = () => {
+      const count = Object.values(quote).reduce((sum,quantity)=>sum+(Number(quantity)||0),0);
+      document.querySelector('#quote-link').textContent = `My Quote (${count})`;
+    };
+    document.querySelector('#add-product').addEventListener('click',()=>{
+      const quantityInput = document.querySelector('#product-quantity');
+      const quantity = Math.max(1,Math.min(9999,Number(quantityInput.value)||1));
+      quote[productIndex] = (Number(quote[productIndex])||0) + quantity;
+      localStorage.setItem('aromaQuote',JSON.stringify(quote));
+      updateQuoteLink();
+      const notice = document.querySelector('#product-notice');
+      notice.textContent = `${quantity} × ${product.name} added to your quote.`;
+      notice.classList.add('show');
+      quantityInput.value = 1;
+    });
+    updateQuoteLink();
+  </script>
+  <script src="image-fallback.js"></script>
+</body>
+</html>

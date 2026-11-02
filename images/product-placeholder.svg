@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Aroma Building Supplies image placeholder</title>
+  <desc id="description">Temporary image placeholder for building materials</desc>
+  <rect width="1200" height="800" fill="#eff4ff"/>
+  <path d="M0 650 300 420l190 140 230-210 480 300v150H0Z" fill="#dce9ff"/>
+  <g transform="translate(440 190)" fill="none" stroke="#007abf" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 185 160 70l140 115"/>
+    <path d="M48 163v150h224V163"/>
+    <path d="M112 313v-88h96v88"/>
+  </g>
+  <text x="600" y="580" text-anchor="middle" fill="#101828" font-family="Arial, sans-serif" font-size="44" font-weight="700">AROMA BUILDING SUPPLIES</text>
+  <text x="600" y="635" text-anchor="middle" fill="#475467" font-family="Arial, sans-serif" font-size="26">Product image coming soon</text>
+</svg>

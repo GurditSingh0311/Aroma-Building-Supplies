@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Aroma Building Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#101828',
+            muted: '#475467',
+            canvas: '#F7F9FC',
+            line: '#E2E8F0',
+            brand: '#007ABF',
+            brandDark: '#006098',
+            navy: '#0B1C30'
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Work Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    .product-card[hidden] { display: none; }
+    .filter-button[aria-pressed="true"] {
+      color: #006098;
+      background: #EFF4FF;
+      border-color: #98CBFF;
+    }
+    .product-image { aspect-ratio: 4 / 3; }
+    @media (max-width: 767px) {
+      .desktop-filters { display: none; }
+    }
+    .quote-overlay {
+      background: rgba(11, 28, 48, .55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .quote-drawer {
+      transform: translateX(100%);
+      transition: transform .3s ease;
+    }
+    body.quote-open { overflow: hidden; }
+    body.quote-open .quote-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    body.quote-open .quote-drawer { transform: translateX(0); }
+    .quote-item + .quote-item { border-top: 1px solid #E2E8F0; }
+  </style>
+</head>
+<body class="bg-canvas font-body text-ink antialiased">
+  <header class="sticky top-0 z-50">
+    <div class="bg-navy text-white">
+      <div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs font-semibold tracking-wide sm:px-6 lg:px-8">
+        <span>Free Delivery Available</span>
+        <div class="hidden items-center gap-4 sm:flex">
+          <a class="hover:text-blue-200" href="tel:2368080340">Call: (236) 808-0340</a>
+          <span class="text-slate-500">|</span>
+          <span class="text-slate-300">Mon–Sat: 7:00 AM – 4:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-b border-line bg-white shadow-sm">
+      <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="code.html" aria-label="Aroma Building Supplies home">
+          <img class="h-16 w-16 object-contain" src="images/aroma-logo-transparent.png" alt="Aroma Building Supplies Logo">
+        </a>
+        <nav class="hidden items-center gap-7 font-heading text-sm font-semibold lg:flex">
+          <a class="text-muted hover:text-brand" href="code.html">Home</a>
+          <a class="text-brand" href="products.html" aria-current="page">Products</a>
+          <a class="text-muted hover:text-brand" href="contractor-pricing.html">Contractor Pricing</a>
+          <a class="text-muted hover:text-brand" href="delivery.html">Delivery</a>
+          <a class="text-muted hover:text-brand" href="about.html">About Us</a>
+          <a class="text-muted hover:text-brand" href="contact.html">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a class="hidden items-center gap-2 font-heading text-sm font-semibold text-ink sm:flex" href="tel:2368080340">
+            <span class="material-symbols-outlined text-xl text-brand">call</span>
+            (236) 808-0340
+          </a>
+          <a class="rounded bg-brand px-4 py-3 font-heading text-xs font-bold uppercase tracking-wide text-white hover:bg-brandDark" href="quote.html">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="border-b border-line bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <nav class="mb-5 flex items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
+          <a class="hover:text-brand" href="code.html">Home</a>
+          <span class="material-symbols-outlined text-base">chevron_right</span>
+          <span class="font-semibold text-ink">Products</span>
+        </nav>
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-3xl">
+            <span class="font-heading text-xs font-bold uppercase tracking-widest text-brand">Product Catalogue</span>
+            <h1 class="mt-2 font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">BUILDING MATERIALS FOR EVERY PROJECT.</h1>
+            <p class="mt-4 max-w-2xl text-lg leading-7 text-muted">Browse all available products or filter by category. Contact our team for current availability, bulk pricing and free delivery.</p>
+          </div>
+          <div class="relative w-full lg:max-w-sm">
+            <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+            <input id="product-search" class="h-12 w-full rounded border border-slate-300 bg-white pl-12 pr-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="search" placeholder="Search products" aria-label="Search products">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand">Browse Products</p>
+          <h2 id="catalog-title" class="mt-1 font-heading text-3xl font-bold text-ink">All Products</h2>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <label class="font-heading text-sm font-semibold text-muted md:hidden" for="mobile-category">Category</label>
+          <select id="mobile-category" class="h-11 min-w-56 rounded border border-slate-300 bg-white px-3 font-heading text-sm font-semibold text-ink outline-none focus:border-brand md:hidden">
+            <option value="all">All Products</option>
+            <option value="rainware">Rainware</option>
+            <option value="exterior">Exterior</option>
+            <option value="deck-vinyl">Deck Vinyl</option>
+            <option value="insulation">Insulation</option>
+            <option value="adhesives-and-sealants">Adhesives &amp; Sealants</option>
+          </select>
+          <span id="product-count" class="text-sm font-medium text-muted" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside class="desktop-filters self-start rounded border border-line bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-center gap-2 border-b border-line pb-4">
+            <span class="material-symbols-outlined text-brand">filter_list</span>
+            <h3 class="font-heading text-lg font-bold">Categories</h3>
+          </div>
+          <div id="category-filters" class="flex flex-col gap-2"></div>
+        </aside>
+
+        <div>
+          <div id="product-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+          <div id="empty-state" class="hidden rounded border border-line bg-white px-6 py-16 text-center">
+            <span class="material-symbols-outlined text-5xl text-slate-300">inventory_2</span>
+            <h3 class="mt-3 font-heading text-xl font-bold">No products found</h3>
+            <p class="mt-2 text-muted">Try another category or clear your search.</p>
+            <button id="clear-filters" class="mt-5 rounded bg-brand px-5 py-3 font-heading text-sm font-bold uppercase text-white hover:bg-brandDark" type="button">Show All Products</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-brand text-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div>
+          <p class="font-heading text-xs font-bold uppercase tracking-widest text-blue-200">Need help choosing materials?</p>
+          <h2 class="mt-2 font-heading text-3xl font-bold">Send us your material list.</h2>
+          <p class="mt-2 text-blue-50">We’ll help with product availability, pricing and free delivery.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a class="rounded bg-white px-6 py-3 font-heading text-sm font-bold uppercase text-ink" href="quote.html">Request a Quote</a>
+          <a class="rounded border border-white/50 px-6 py-3 font-heading text-sm font-bold uppercase text-white" href="tel:2368080340">Call (236) 808-0340</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="quote-launcher" class="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded bg-navy px-5 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-white shadow-xl hover:bg-slate-800" type="button" aria-controls="quote-drawer" aria-expanded="false">
+    <span class="material-symbols-outlined">request_quote</span>
+    <span>My Quote</span>
+    <span id="quote-count" class="flex h-6 min-w-6 items-center justify-center rounded-full bg-brand px-1.5 text-xs">0</span>
+  </button>
+
+  <div id="quote-overlay" class="quote-overlay fixed inset-0 z-[60]" aria-hidden="true"></div>
+  <aside id="quote-drawer" class="quote-drawer fixed bottom-0 right-0 top-0 z-[70] flex w-full max-w-xl flex-col bg-white shadow-2xl" aria-label="Quote request" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
+      <div>
+        <p class="font-heading text-xs font-bold uppercase tracking-widest text-brand">Quote Builder</p>
+        <h2 class="font-heading text-2xl font-bold text-ink">Your Material List</h2>
+      </div>
+      <button id="quote-close" class="flex h-11 w-11 items-center justify-center rounded hover:bg-slate-100" type="button" aria-label="Close quote">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-5 sm:px-7">
+      <div id="quote-empty" class="rounded border border-dashed border-slate-300 px-5 py-10 text-center">
+        <span class="material-symbols-outlined text-5xl text-slate-300">playlist_add</span>
+        <h3 class="mt-2 font-heading text-lg font-bold">No products added yet</h3>
+        <p class="mt-1 text-sm text-muted">Choose a quantity and add products from the catalogue.</p>
+      </div>
+      <div id="quote-items"></div>
+
+      <form id="quote-form" class="mt-7 space-y-4 border-t border-line pt-6">
+        <div>
+          <h3 class="font-heading text-lg font-bold">Your Information</h3>
+          <p class="mt-1 text-sm text-muted">Add your details so the Aroma team can follow up.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="text-sm font-semibold text-ink">Name
+            <input id="quote-name" class="mt-1.5 h-11 w-full rounded border border-slate-300 px-3 font-normal outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="text" autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="text-sm font-semibold text-ink">Phone
+            <input id="quote-phone" class="mt-1.5 h-11 w-full rounded border border-slate-300 px-3 font-normal outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="tel" autocomplete="tel" placeholder="Your phone number">
+          </label>
+        </div>
+        <label class="block text-sm font-semibold text-ink">Email
+          <input id="quote-email" class="mt-1.5 h-11 w-full rounded border border-slate-300 px-3 font-normal outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="email" autocomplete="email" placeholder="Your email address">
+        </label>
+        <label class="block text-sm font-semibold text-ink">Project details or special requirements
+          <textarea id="quote-notes" class="mt-1.5 min-h-28 w-full resize-y rounded border border-slate-300 p-3 font-normal outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" placeholder="Colors, measurements, delivery area, preferred timing, or any other details"></textarea>
+        </label>
+        <p id="quote-error" class="hidden rounded bg-red-50 px-3 py-2 text-sm font-medium text-red-700" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="border-t border-line bg-slate-50 px-5 py-4 sm:px-7">
+      <p class="mb-3 text-xs leading-5 text-muted">Your product list and contact details will be prepared as a message. You can review it before sending.</p>
+      <a class="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded bg-navy px-4 font-heading text-sm font-bold uppercase text-white hover:bg-slate-800" href="quote.html"><span class="material-symbols-outlined">fact_check</span> Review Full Quote</a>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <button id="send-whatsapp" class="flex h-12 items-center justify-center gap-2 rounded bg-[#25D366] px-4 font-heading text-sm font-bold text-white hover:bg-[#20bd5a]" type="button">
+          <span class="material-symbols-outlined">chat</span> Send by WhatsApp
+        </button>
+        <button id="send-email" class="flex h-12 items-center justify-center gap-2 rounded bg-brand px-4 font-heading text-sm font-bold text-white hover:bg-brandDark" type="button">
+          <span class="material-symbols-outlined">mail</span> Send by Email
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="border-t border-line bg-white">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div>
+        <img class="h-20 w-20 object-contain" src="images/aroma-logo-transparent.png" alt="Aroma Building Supplies Logo">
+        <p class="mt-3 text-sm leading-6 text-muted">Building materials for homeowners, contractors and trades throughout the Lower Mainland.</p>
+      </div>
+      <div>
+        <h3 class="font-heading text-sm font-bold uppercase tracking-wide">Products</h3>
+        <div class="mt-4 flex flex-col gap-2 text-sm text-muted">
+          <a href="products.html?category=rainware">Rainware</a>
+          <a href="products.html?category=exterior">Exterior</a>
+          <a href="products.html?category=deck-vinyl">Deck Vinyl</a>
+          <a href="products.html?category=insulation">Insulation</a>
+          <a href="products.html?category=adhesives-and-sealants">Adhesives &amp; Sealants</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading text-sm font-bold uppercase tracking-wide">Contact</h3>
+        <div class="mt-4 flex flex-col gap-2 text-sm text-muted">
+          <a href="tel:2368080340">(236) 808-0340</a>
+          <a href="mailto:info@aromabuildingsupplies.com">info@aromabuildingsupplies.com</a>
+          <span>Mon–Sat: 7:00 AM – 4:00 PM</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading text-sm font-bold uppercase tracking-wide">Free Delivery</h3>
+        <p class="mt-4 text-sm leading-6 text-muted">Available throughout the Fraser Valley and Lower Mainland. Contact us to confirm availability.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: '5\" K-Style Aluminum Gutter',
+        category: 'rainware',
+        label: 'Rainware',
+        details: '16 ft length • White, Brown and Charcoal',
+        price: '$41.05',
+        unit: '/ length',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD58H-utWf1VNwaoLzm6nX6WmWWblpsL1VWi-Yadhnf9puf1C5hYQEJAwfzUZgrQ7lRepINuNdaBzQbmkoQaLc624d9Vj1m5PeCPsOd6OCamu59NUQYgin_JbPBh_1RTFBrOsAaCNchK0HK3fUyXFbzC0zr0dRGeI3musNttDk2VWvL9LvNPgVo36mn9PFp_6eu2W9SLKM0bwF38bdImkqLQEC_5eN-GffA2l79CXmaZRvBApvsznmP'
+      },
+      {
+        name: 'Premium Gutter Hangers',
+        category: 'rainware',
+        label: 'Rainware',
+        details: 'Heavy Duty Clip • 500 per box',
+        price: '$149.75',
+        unit: '/ box',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDSn8AijHMAlPSAC-8b7Gyta6rqWmAGNRkj7NAkTy57BI73iHL7czilWigIMfO8W1LSyNID8UAHR-oxgIEprQb9qM2s5lEiJgqTUuIzsNwuigea8GErebW3WFNuCq84SIRZmRLrQOttwv2ojDFHOhfBH_isNnsm2Un74VgT0gQLn6v13w5DTPmJdUyYoNk2kLjoD1qzAMfyJ_oNPM1rAqb8ALLtfs75QV-17jdPP7wRLS4XJ3_fiL3b'
+      },
+      {
+        name: '2x3 B Gutter Elbow',
+        category: 'rainware',
+        label: 'Rainware',
+        details: 'Aluminum fluted • Multiple colors',
+        price: '$1.89',
+        unit: 'each',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD2kTHFh2lN8UeArKZBTH4epQe-i72bbxoQ-wR12yKNYuT9LreErxEs7CETao05IqtZxbZ8Y9eqNdCyXFQ1kzuuV3y0zpjvbanCgDeVAJpuszgLZEu7410YdE1P8KsyqIBGW_vj3B7erJG0NqNjaZm9-6VpL77HVWqh32Pz4f3makqMpQFxLwj_w51556G_yqmkFkbXnbw-rqFFvBQex4Abgnq6lOD7C6c4O6OtDxCkf2S0WcE2VQIv'
+      },
+      {
+        name: 'Gutter Leaf Protector',
+        category: 'rainware',
+        label: 'Rainware',
+        details: 'Stainless micro-mesh • 4 ft sections',
+        price: '$19.85',
+        unit: 'each',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDIpll8A-NudYGAn9lWiSt5LFqZ-6kCn1kgkMThvV4vfBhwiDBlcM28Cs5xC7S3K1I6Ul-h3_eXBc87nmIFv_KKV2D-ieGdazLrsVLNm67-iYp0LTcr61iC5jgVtK3rAEHhPgyeucvLyWOLS_CrHJFVnUCYZ3FG_nFCWfU98I2FAgTegFUdEco0jjTZUcmL0jgHsLi1Yao7a2qaKBQDS2Sy-4RwtWVFq_oWZfe_QGPX0KliBPFP2jvt'
+      },
+      {
+        name: 'Leaf Catcher Cleanout Outlets',
+        category: 'rainware',
+        label: 'Rainware',
+        details: 'Heavy gauge aluminum • Removable screen',
+        price: '$22.50',
+        unit: 'each',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCwEkiv1tj456zjkao6ktvnGm9rDrycS2I0_UMUhp9-Vp8zj2bs5wjmb38SN68PgyIndxlS-M9Yz3m3ci1qYkH9dICYNUAl4fa3AJEu_ahZZYtLl35hZHOTH5PS_PVIVOPRz0sH1i1pAxbzXwcPHH0yuNWiQbk2LxUtuvuQsOtxxquee5yIPjrGQYwOvXpzYDUjgfr-gRk74Mlo1qYJsFVhcdcGBT97SVsOJEJzigOgR4Z9BLMnQ_x_'
+      },
+      {
+        name: 'HardiePanel Vertical Siding',
+        category: 'exterior',
+        label: 'Exterior',
+        details: '4x8 ft Smooth and Cedar • HZ5 engineered',
+        price: '$58.20',
+        unit: '/ sheet',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDv8Pr7gHrI47mHztyZ91jS2lcvcxtI0jAkU0Xa_JxcbMa-6gbv5rvsZPeQbnAe1NjoN5LNrv6S8q7VjjKVkdRbZBbuhT7gYzSLcbYeIh9JDRY0cq1L0ckvlpZeIgFrVxVgMh-PR6bs1aGLsWefyLkqIuPMuMahzAkm0BwHpSRlNyVtpW15te72k-jqtwcReuFIi7nDCX-KJdrdrdgkwPrY6zUnjTwdFduDbxS-5A_ZEHGJ1FFsA1VR'
+      },
+      {
+        name: '65 mil Deck Vinyl Membrane',
+        category: 'deck-vinyl',
+        label: 'Deck Vinyl',
+        details: 'Heavy-duty textured membrane • Multiple finishes',
+        price: 'Contact for pricing',
+        unit: '',
+        image: 'images/deck-vinyl-membrane.png'
+      },
+      {
+        name: 'Rockwool Comfortbatt R22',
+        category: 'insulation',
+        label: 'Insulation',
+        details: 'Thermal batt • 2x6 wood framing',
+        price: '$64.50',
+        unit: '/ bag',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCqrnglk9P0VWvjzrCcyCGl4mlIevBgAU140hnG4JVstOzCrNXllPcedMXbFxNy4k81VBXDdImuNYQ1yrglKp7SR-Z-HPxg_GqpUF-r-pP79nVgU6XZcZPY_3WHmUo_TZs_qImZRSZFcvnkPVlgXa8rYqsnodho0CH4bHuTVN-ca3fw0xt5qFewB3A3Q_mY_aO_KF45JqQQj4lY1806bTAly9sQytpRhnzCAvSkFkklYE1LuXjIsJCn'
+      },
+      {
+        name: 'Tremco 830 High-Performance Sealant',
+        category: 'adhesives-and-sealants',
+        label: 'Adhesives & Sealants',
+        details: '300 ml cartridge • All weather',
+        price: '$8.50',
+        unit: 'each',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCpp7e1GjzfY8R_5Nipc5oiqniRQpexNQZmNacr5Kivn1uJvDpHAwQ8SGOsFrsY8OnOSrdaSYgQg0J1rp32FurNuJJ_rxvXW7yKz8iiytroh8vC7IldiRoaFSsY6meNHeDym7qNGFkapwY7M0Uy6JVsEQULhKUs6RdS6Nv-JS2--9n0nCn11eiyccGv_-LrUtoEnEv3m2QpA1IXFcnr2hPvIaNRze7agM3tNCwcv0m3ist_iPuFQhqa'
+      },
+      {
+        name: 'ABS 295 Construction Adhesive',
+        category: 'adhesives-and-sealants',
+        label: 'Adhesives & Sealants',
+        details: 'Professional construction adhesive',
+        price: 'Contact for pricing',
+        unit: '',
+        image: 'images/abs-295-construction-adhesive.png'
+      }
+    ];
+
+    const categories = [
+      { value: 'all', label: 'All Products' },
+      { value: 'rainware', label: 'Rainware' },
+      { value: 'exterior', label: 'Exterior' },
+      { value: 'deck-vinyl', label: 'Deck Vinyl' },
+      { value: 'insulation', label: 'Insulation' },
+      { value: 'adhesives-and-sealants', label: 'Adhesives & Sealants' }
+    ];
+
+    const productGrid = document.querySelector('#product-grid');
+    const filterList = document.querySelector('#category-filters');
+    const mobileCategory = document.querySelector('#mobile-category');
+    const searchInput = document.querySelector('#product-search');
+    const countLabel = document.querySelector('#product-count');
+    const catalogTitle = document.querySelector('#catalog-title');
+    const emptyState = document.querySelector('#empty-state');
+    const clearFilters = document.querySelector('#clear-filters');
+    const allowedCategories = new Set(categories.map((category) => category.value));
+    const requestedCategory = new URLSearchParams(window.location.search).get('category') || 'all';
+    let activeCategory = allowedCategories.has(requestedCategory) ? requestedCategory : 'all';
+    let searchTerm = '';
+
+    const productCard = (product, index) => `
+      <article class="product-card flex flex-col overflow-hidden rounded border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" data-category="${product.category}" data-search="${`${product.name} ${product.label} ${product.details}`.toLowerCase()}" data-product-index="${index}">
+        <a class="product-image overflow-hidden bg-slate-100 p-4" href="product.html?product=${index}" aria-label="View ${product.name}">
+          <img class="h-full w-full object-contain transition duration-300 hover:scale-105" src="${product.image}" alt="${product.name}" loading="lazy">
+        </a>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="font-heading text-xs font-bold uppercase tracking-wider text-brand">${product.label}</span>
+          <h3 class="mt-2 font-heading text-xl font-bold leading-6 text-ink"><a class="hover:text-brand" href="product.html?product=${index}">${product.name}</a></h3>
+          <p class="mt-2 text-sm leading-5 text-muted">${product.details}</p>
+          <div class="mt-auto pt-5">
+            <div class="flex items-baseline gap-2">
+              <span class="font-heading ${product.price.startsWith('$') ? 'text-2xl' : 'text-lg'} font-bold text-ink">${product.price}</span>
+              ${product.unit ? `<span class="text-sm text-muted">${product.unit}</span>` : ''}
+            </div>
+            <a class="mb-3 inline-flex items-center gap-1 font-heading text-xs font-bold uppercase tracking-wide text-brand hover:text-brandDark" href="product.html?product=${index}">View Details <span class="material-symbols-outlined text-base">arrow_forward</span></a>
+            <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-2">
+              <label class="sr-only" for="quantity-${index}">Quantity for ${product.name}</label>
+              <input id="quantity-${index}" class="product-quantity h-11 rounded border border-slate-300 px-3 text-center font-heading font-semibold outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="number" min="1" max="9999" value="1" inputmode="numeric">
+              <button class="add-to-quote flex h-11 items-center justify-center gap-1 rounded bg-brand px-3 font-heading text-xs font-bold uppercase tracking-wide text-white hover:bg-brandDark" type="button">
+                <span class="material-symbols-outlined text-lg">add</span> Add to Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+
+    productGrid.innerHTML = products.map(productCard).join('');
+
+    const categoryCount = (category) => category === 'all'
+      ? products.length
+      : products.filter((product) => product.category === category).length;
+
+    filterList.innerHTML = categories.map((category) => `
+      <button class="filter-button flex w-full items-center justify-between rounded border border-transparent px-3 py-2.5 text-left font-heading text-sm font-semibold text-muted hover:bg-slate-50 hover:text-ink" type="button" data-category="${category.value}" aria-pressed="false">
+        <span>${category.label}</span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-muted">${categoryCount(category.value)}</span>
+      </button>`).join('');
+
+    const updateCatalog = () => {
+      const cards = [...document.querySelectorAll('.product-card')];
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const categoryMatches = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const searchMatches = !searchTerm || card.dataset.search.includes(searchTerm);
+        card.hidden = !(categoryMatches && searchMatches);
+        if (!card.hidden) visibleCount += 1;
+      });
+
+      document.querySelectorAll('.filter-button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.category === activeCategory));
+      });
+
+      mobileCategory.value = activeCategory;
+      const activeLabel = categories.find((category) => category.value === activeCategory)?.label || 'All Products';
+      catalogTitle.textContent = activeLabel;
+      countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'product' : 'products'}`;
+      emptyState.classList.toggle('hidden', visibleCount !== 0);
+      productGrid.classList.toggle('hidden', visibleCount === 0);
+
+      const url = new URL(window.location.href);
+      if (activeCategory === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', activeCategory);
+      window.history.replaceState({}, '', url);
+    };
+
+    filterList.addEventListener('click', (event) => {
+      const button = event.target.closest('.filter-button');
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      updateCatalog();
+    });
+
+    mobileCategory.addEventListener('change', () => {
+      activeCategory = mobileCategory.value;
+      updateCatalog();
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchTerm = searchInput.value.trim().toLowerCase();
+      updateCatalog();
+    });
+
+    clearFilters.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchTerm = '';
+      searchInput.value = '';
+      updateCatalog();
+    });
+
+    const quoteLauncher = document.querySelector('#quote-launcher');
+    const quoteDrawer = document.querySelector('#quote-drawer');
+    const quoteOverlay = document.querySelector('#quote-overlay');
+    const quoteClose = document.querySelector('#quote-close');
+    const quoteCount = document.querySelector('#quote-count');
+    const quoteItems = document.querySelector('#quote-items');
+    const quoteEmpty = document.querySelector('#quote-empty');
+    const quoteError = document.querySelector('#quote-error');
+    const quoteName = document.querySelector('#quote-name');
+    const quotePhone = document.querySelector('#quote-phone');
+    const quoteEmail = document.querySelector('#quote-email');
+    const quoteNotes = document.querySelector('#quote-notes');
+    const sendWhatsApp = document.querySelector('#send-whatsapp');
+    const sendEmail = document.querySelector('#send-email');
+
+    let quote = {};
+    try {
+      quote = JSON.parse(window.localStorage.getItem('aromaQuote') || '{}');
+    } catch {
+      quote = {};
+    }
+
+    const saveQuote = () => {
+      window.localStorage.setItem('aromaQuote', JSON.stringify(quote));
+    };
+
+    const quoteQuantity = () => Object.values(quote).reduce((total, quantity) => total + quantity, 0);
+
+    const renderQuote = () => {
+      const entries = Object.entries(quote).filter(([index, quantity]) => products[index] && quantity > 0);
+      quoteCount.textContent = quoteQuantity();
+      quoteEmpty.classList.toggle('hidden', entries.length > 0);
+
+      const quoteItemsParameter = entries.map(([index, quantity]) => `${index}:${quantity}`).join(',');
+      document.querySelectorAll('a[href^="quote.html"]').forEach((link) => {
+        link.href = quoteItemsParameter ? `quote.html?items=${encodeURIComponent(quoteItemsParameter)}` : 'quote.html';
+      });
+
+      quoteItems.innerHTML = entries.map(([index, quantity]) => {
+        const product = products[index];
+        return `
+          <div class="quote-item py-4" data-quote-index="${index}">
+            <div class="flex gap-4">
+              <img class="h-20 w-20 rounded bg-slate-100 object-contain p-2" src="${product.image}" alt="">
+              <div class="min-w-0 flex-1">
+                <p class="font-heading text-xs font-bold uppercase tracking-wide text-brand">${product.label}</p>
+                <h4 class="mt-1 font-heading font-bold text-ink">${product.name}</h4>
+                <p class="mt-1 text-sm text-muted">${product.price}${product.unit ? ` ${product.unit}` : ''}</p>
+                <div class="mt-3 flex items-center justify-between gap-3">
+                  <label class="flex items-center gap-2 text-sm font-semibold text-muted">Qty
+                    <input class="quote-quantity h-9 w-20 rounded border border-slate-300 px-2 text-center text-ink outline-none focus:border-brand" type="number" min="1" max="9999" value="${quantity}" inputmode="numeric">
+                  </label>
+                  <button class="remove-quote-item text-sm font-semibold text-red-600 hover:text-red-700" type="button">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    };
+
+    const openQuote = () => {
+      document.body.classList.add('quote-open');
+      quoteDrawer.setAttribute('aria-hidden', 'false');
+      quoteOverlay.setAttribute('aria-hidden', 'false');
+      quoteLauncher.setAttribute('aria-expanded', 'true');
+      window.location.hash = 'quote';
+    };
+
+    const closeQuote = () => {
+      document.body.classList.remove('quote-open');
+      quoteDrawer.setAttribute('aria-hidden', 'true');
+      quoteOverlay.setAttribute('aria-hidden', 'true');
+      quoteLauncher.setAttribute('aria-expanded', 'false');
+      if (window.location.hash === '#quote') window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
+    };
+
+    productGrid.addEventListener('click', (event) => {
+      const addButton = event.target.closest('.add-to-quote');
+      if (!addButton) return;
+      const card = addButton.closest('.product-card');
+      const index = Number(card.dataset.productIndex);
+      const quantityInput = card.querySelector('.product-quantity');
+      const quantity = Math.max(1, Math.min(9999, Number(quantityInput.value) || 1));
+      quote[index] = (quote[index] || 0) + quantity;
+      quantityInput.value = 1;
+      saveQuote();
+      renderQuote();
+      openQuote();
+    });
+
+    quoteItems.addEventListener('change', (event) => {
+      if (!event.target.matches('.quote-quantity')) return;
+      const item = event.target.closest('.quote-item');
+      const index = item.dataset.quoteIndex;
+      quote[index] = Math.max(1, Math.min(9999, Number(event.target.value) || 1));
+      saveQuote();
+      renderQuote();
+    });
+
+    quoteItems.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('.remove-quote-item');
+      if (!removeButton) return;
+      const index = removeButton.closest('.quote-item').dataset.quoteIndex;
+      delete quote[index];
+      saveQuote();
+      renderQuote();
+    });
+
+    const buildQuoteMessage = () => {
+      const entries = Object.entries(quote).filter(([index, quantity]) => products[index] && quantity > 0);
+      if (!entries.length) {
+        quoteError.textContent = 'Add at least one product to your quote.';
+        quoteError.classList.remove('hidden');
+        return null;
+      }
+
+      const name = quoteName.value.trim();
+      const phone = quotePhone.value.trim();
+      const email = quoteEmail.value.trim();
+      const notes = quoteNotes.value.trim();
+      if (!name || (!phone && !email)) {
+        quoteError.textContent = 'Please enter your name and either a phone number or email address.';
+        quoteError.classList.remove('hidden');
+        return null;
+      }
+
+      quoteError.classList.add('hidden');
+      const productLines = entries.map(([index, quantity], itemIndex) => {
+        const product = products[index];
+        return `${itemIndex + 1}. ${product.name} — Qty: ${quantity}${product.price ? ` — ${product.price}${product.unit ? ` ${product.unit}` : ''}` : ''}`;
+      });
+
+      return [
+        'AROMA BUILDING SUPPLIES — QUOTE REQUEST',
+        '',
+        ...productLines,
+        '',
+        `Name: ${name}`,
+        `Phone: ${phone || 'Not provided'}`,
+        `Email: ${email || 'Not provided'}`,
+        `Project details: ${notes || 'None provided'}`,
+        '',
+        'Please confirm availability, pricing and free delivery options.'
+      ].join('\n');
+    };
+
+    quoteLauncher.addEventListener('click', openQuote);
+    quoteClose.addEventListener('click', closeQuote);
+    quoteOverlay.addEventListener('click', closeQuote);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('quote-open')) closeQuote();
+    });
+
+    sendWhatsApp.addEventListener('click', () => {
+      const message = buildQuoteMessage();
+      if (!message) return;
+      window.open(`https://wa.me/12368080340?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    });
+
+    sendEmail.addEventListener('click', () => {
+      const message = buildQuoteMessage();
+      if (!message) return;
+      const subject = encodeURIComponent(`Quote request from ${quoteName.value.trim()}`);
+      window.location.href = `mailto:info@aromabuildingsupplies.com?subject=${subject}&body=${encodeURIComponent(message)}`;
+    });
+
+    renderQuote();
+    if (window.location.hash === '#quote') openQuote();
+
+    updateCatalog();
+  </script>
+  <script src="image-fallback.js"></script>
+</body>
+</html>
