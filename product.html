@@ -23,7 +23,11 @@
     .availability { display:flex; align-items:center; gap:8px; color:#067647; font-size:14px; font-weight:600; }
     .availability::before { content:""; width:8px; height:8px; border-radius:50%; background:#12b76a; }
     .buy-row { display:grid; grid-template-columns:110px minmax(0,1fr); gap:10px; margin-top:26px; }
-    .buy-row input { width:100%; min-height:50px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; outline:none; }
+    .quantity-stepper { display:grid; grid-template-columns:34px minmax(38px,1fr) 34px; overflow:hidden; border:1px solid #cbd5e1; border-radius:4px; background:white; }
+    .quantity-stepper button { border:0; background:#f8fafc; color:var(--ink); font-size:22px; font-weight:700; cursor:pointer; }
+    .quantity-stepper button:hover { background:#eaf4fb; color:var(--brand-dark); }
+    .buy-row input { width:100%; min-width:0; min-height:50px; border:0; border-inline:1px solid #e2e8f0; border-radius:0; text-align:center; font-weight:700; outline:none; appearance:textfield; }
+    .buy-row input::-webkit-inner-spin-button { appearance:none; }
     .buy-row input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(0,122,191,.1); }
     .product-notice { display:none; margin-top:14px; padding:12px 14px; border-radius:4px; background:#ecfdf3; color:#067647; font-weight:600; }
     .product-notice.show { display:block; }
@@ -70,7 +74,7 @@
             <p id="product-details" class="product-lead"></p>
             <div class="product-price"><span id="product-price"></span><small id="product-unit"></small></div>
             <div class="availability">Contact us to confirm current availability</div>
-            <div class="buy-row"><label><span style="position:absolute;left:-9999px">Quantity</span><input id="product-quantity" type="number" min="1" max="9999" value="1" inputmode="numeric"></label><button id="add-product" class="button button-primary" type="button"><span class="material-symbols-outlined">add</span>Add to Quote</button></div>
+            <div class="buy-row"><div class="quantity-stepper" aria-label="Product quantity"><button class="quantity-minus" type="button" aria-label="Decrease quantity">−</button><label><span style="position:absolute;left:-9999px">Quantity</span><input id="product-quantity" type="number" min="1" max="9999" value="1" inputmode="numeric"></label><button class="quantity-plus" type="button" aria-label="Increase quantity">+</button></div><button id="add-product" class="button button-primary" type="button"><span class="material-symbols-outlined">add</span>Add to Quote</button></div>
             <div id="product-notice" class="product-notice" role="status"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="button button-secondary" href="products.html">Continue Browsing</a><a class="button button-dark" href="quote.html">Review Quote</a></div>
             <div class="quick-points"><div class="quick-point"><span class="material-symbols-outlined">sell</span><strong>Contractor Pricing</strong><small>Volume pricing available.</small></div><div class="quick-point"><span class="material-symbols-outlined">local_shipping</span><strong>Free Delivery</strong><small>Available in our service area.</small></div><div class="quick-point"><span class="material-symbols-outlined">support_agent</span><strong>Product Support</strong><small>Ask our team about compatibility.</small></div></div>
@@ -141,6 +145,12 @@
       const count = Object.values(quote).reduce((sum,quantity)=>sum+(Number(quantity)||0),0);
       document.querySelector('#quote-link').textContent = `My Quote (${count})`;
     };
+    const productQuantity = document.querySelector('#product-quantity');
+    const stepProductQuantity = (change) => {
+      productQuantity.value = Math.max(1, Math.min(9999, (Number(productQuantity.value) || 1) + change));
+    };
+    document.querySelector('.quantity-minus').addEventListener('click',()=>stepProductQuantity(-1));
+    document.querySelector('.quantity-plus').addEventListener('click',()=>stepProductQuantity(1));
     document.querySelector('#add-product').addEventListener('click',()=>{
       const quantityInput = document.querySelector('#product-quantity');
       const quantity = Math.max(1,Math.min(9999,Number(quantityInput.value)||1));

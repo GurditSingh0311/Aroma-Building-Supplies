@@ -60,6 +60,11 @@
     }
     body.quote-open .quote-drawer { transform: translateX(0); }
     .quote-item + .quote-item { border-top: 1px solid #E2E8F0; }
+    .quantity-stepper { display:grid; grid-template-columns:30px minmax(36px,1fr) 30px; overflow:hidden; border:1px solid #cbd5e1; border-radius:4px; background:#fff; }
+    .quantity-stepper button { border:0; background:#f8fafc; color:#101828; font-size:19px; font-weight:700; cursor:pointer; }
+    .quantity-stepper button:hover { background:#eff4ff; color:#006098; }
+    .quantity-stepper input { width:100%; min-width:0; border:0 !important; border-inline:1px solid #e2e8f0 !important; border-radius:0 !important; appearance:textfield; }
+    .quantity-stepper input::-webkit-inner-spin-button { appearance:none; }
   </style>
 </head>
 <body class="bg-canvas font-body text-ink antialiased">
@@ -401,9 +406,8 @@
               ${product.unit ? `<span class="text-sm text-muted">${product.unit}</span>` : ''}
             </div>
             <a class="mb-3 inline-flex items-center gap-1 font-heading text-xs font-bold uppercase tracking-wide text-brand hover:text-brandDark" href="product.html?product=${index}">View Details <span class="material-symbols-outlined text-base">arrow_forward</span></a>
-            <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-2">
-              <label class="sr-only" for="quantity-${index}">Quantity for ${product.name}</label>
-              <input id="quantity-${index}" class="product-quantity h-11 rounded border border-slate-300 px-3 text-center font-heading font-semibold outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" type="number" min="1" max="9999" value="1" inputmode="numeric">
+            <div class="grid grid-cols-[112px_minmax(0,1fr)] gap-2">
+              <div class="quantity-stepper h-11"><button class="quantity-minus" type="button" aria-label="Decrease ${product.name} quantity">−</button><label class="sr-only" for="quantity-${index}">Quantity for ${product.name}</label><input id="quantity-${index}" class="product-quantity text-center font-heading font-semibold outline-none" type="number" min="1" max="9999" value="1" inputmode="numeric"><button class="quantity-plus" type="button" aria-label="Increase ${product.name} quantity">+</button></div>
               <button class="add-to-quote flex h-11 items-center justify-center gap-1 rounded bg-brand px-3 font-heading text-xs font-bold uppercase tracking-wide text-white hover:bg-brandDark" type="button">
                 <span class="material-symbols-outlined text-lg">add</span> Add to Quote
               </button>
@@ -525,9 +529,7 @@
                 <h4 class="mt-1 font-heading font-bold text-ink">${product.name}</h4>
                 <p class="mt-1 text-sm text-muted">${product.price}${product.unit ? ` ${product.unit}` : ''}</p>
                 <div class="mt-3 flex items-center justify-between gap-3">
-                  <label class="flex items-center gap-2 text-sm font-semibold text-muted">Qty
-                    <input class="quote-quantity h-9 w-20 rounded border border-slate-300 px-2 text-center text-ink outline-none focus:border-brand" type="number" min="1" max="9999" value="${quantity}" inputmode="numeric">
-                  </label>
+                  <label class="text-sm font-semibold text-muted">Qty</label><div class="quantity-stepper h-9 w-28"><button class="quote-minus" type="button" aria-label="Decrease quantity">−</button><input class="quote-quantity text-center text-ink outline-none" type="number" min="1" max="9999" value="${quantity}" inputmode="numeric"><button class="quote-plus" type="button" aria-label="Increase quantity">+</button></div>
                   <button class="remove-quote-item text-sm font-semibold text-red-600 hover:text-red-700" type="button">Remove</button>
                 </div>
               </div>
@@ -553,6 +555,13 @@
     };
 
     productGrid.addEventListener('click', (event) => {
+      const stepButton = event.target.closest('.quantity-minus, .quantity-plus');
+      if (stepButton) {
+        const input = stepButton.closest('.quantity-stepper').querySelector('.product-quantity');
+        const change = stepButton.classList.contains('quantity-plus') ? 1 : -1;
+        input.value = Math.max(1, Math.min(9999, (Number(input.value) || 1) + change));
+        return;
+      }
       const addButton = event.target.closest('.add-to-quote');
       if (!addButton) return;
       const card = addButton.closest('.product-card');
@@ -576,6 +585,16 @@
     });
 
     quoteItems.addEventListener('click', (event) => {
+      const stepButton = event.target.closest('.quote-minus, .quote-plus');
+      if (stepButton) {
+        const item = stepButton.closest('.quote-item');
+        const index = item.dataset.quoteIndex;
+        const change = stepButton.classList.contains('quote-plus') ? 1 : -1;
+        quote[index] = Math.max(1, Math.min(9999, (Number(quote[index]) || 1) + change));
+        saveQuote();
+        renderQuote();
+        return;
+      }
       const removeButton = event.target.closest('.remove-quote-item');
       if (!removeButton) return;
       const index = removeButton.closest('.quote-item').dataset.quoteIndex;

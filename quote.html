@@ -6,11 +6,15 @@
   <style>
     .quote-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr); gap:32px; align-items:start; }
     .quote-panel { background:white; border:1px solid var(--line); border-radius:8px; padding:28px; box-shadow:0 5px 14px rgba(16,24,40,.05); }
-    .quote-line { display:grid; grid-template-columns:78px minmax(0,1fr) 92px auto; gap:16px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); }
+    .quote-line { display:grid; grid-template-columns:78px minmax(0,1fr) 124px auto; gap:16px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); }
     .quote-line img { width:78px; height:78px; border-radius:5px; background:#f1f5f9; padding:8px; object-fit:contain; }
     .quote-line h3 { margin:0 0 4px; font:700 16px/1.3 "Space Grotesk",sans-serif; }
     .quote-line p { margin:0; color:var(--muted); font-size:13px; }
-    .quote-line input { width:82px; height:42px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; }
+    .quote-stepper { display:grid; grid-template-columns:36px 1fr 36px; height:42px; overflow:hidden; border:1px solid #cbd5e1; border-radius:4px; background:white; }
+    .quote-stepper button { border:0; background:#f8fafc; color:var(--ink); font-size:20px; font-weight:700; cursor:pointer; }
+    .quote-stepper button:hover { background:var(--soft); color:var(--brand-dark); }
+    .quote-line input { width:100%; min-width:0; height:40px; border:0; border-inline:1px solid var(--line); text-align:center; appearance:textfield; }
+    .quote-line input::-webkit-inner-spin-button { appearance:none; }
     .remove-item { border:0; background:transparent; color:#d92d20; font-weight:600; cursor:pointer; }
     .quote-summary { position:sticky; top:116px; }
     .send-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
@@ -18,7 +22,7 @@
     .quote-error { display:none; margin-top:14px; border-radius:4px; background:#fef3f2; color:#b42318; padding:10px 12px; font-size:14px; font-weight:600; }
     .quote-error.show { display:block; }
     @media(max-width:900px){.quote-layout{grid-template-columns:1fr}.quote-summary{position:static}}
-    @media(max-width:600px){.quote-line{grid-template-columns:64px minmax(0,1fr);}.quote-line img{width:64px;height:64px}.quote-line input,.remove-item{grid-column:2}.send-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.quote-line{grid-template-columns:64px minmax(0,1fr);}.quote-line img{width:64px;height:64px}.quote-stepper,.remove-item{grid-column:2}.send-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -91,12 +95,24 @@
       empty.style.display = entries.length ? 'none' : 'block';
       lines.innerHTML = entries.map(([index, quantity]) => {
         const [name, category, price, unit, image] = products[index];
-        return `<div class="quote-line" data-index="${index}"><img src="${image}" alt=""><div><h3>${name}</h3><p>${category} · ${price}${unit ? ` ${unit}` : ''}</p></div><input class="quantity" type="number" min="1" max="9999" value="${quantity}" aria-label="Quantity for ${name}"><button class="remove-item" type="button">Remove</button></div>`;
+        return `<div class="quote-line" data-index="${index}"><img src="${image}" alt=""><div><h3>${name}</h3><p>${category} · ${price}${unit ? ` ${unit}` : ''}</p></div><div class="quote-stepper"><button class="quantity-minus" type="button" aria-label="Decrease ${name} quantity">−</button><input class="quantity" type="number" min="1" max="9999" value="${quantity}" aria-label="Quantity for ${name}"><button class="quantity-plus" type="button" aria-label="Increase ${name} quantity">+</button></div><button class="remove-item" type="button">Remove</button></div>`;
       }).join('');
       totalQuantity.textContent = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
     };
     lines.addEventListener('change', (event) => { if (!event.target.matches('.quantity')) return; const index = event.target.closest('.quote-line').dataset.index; quote[index] = Math.max(1, Math.min(9999, Number(event.target.value) || 1)); save(); render(); });
-    lines.addEventListener('click', (event) => { if (!event.target.matches('.remove-item')) return; delete quote[event.target.closest('.quote-line').dataset.index]; save(); render(); });
+    lines.addEventListener('click', (event) => {
+      const stepButton = event.target.closest('.quantity-minus, .quantity-plus');
+      if (stepButton) {
+        const index = stepButton.closest('.quote-line').dataset.index;
+        const change = stepButton.classList.contains('quantity-plus') ? 1 : -1;
+        quote[index] = Math.max(1, Math.min(9999, (Number(quote[index]) || 1) + change));
+        save();
+        render();
+        return;
+      }
+      if (!event.target.matches('.remove-item')) return;
+      delete quote[event.target.closest('.quote-line').dataset.index]; save(); render();
+    });
 
     const buildMessage = () => {
       const entries = Object.entries(quote).filter(([index, quantity]) => products[index] && quantity > 0);
