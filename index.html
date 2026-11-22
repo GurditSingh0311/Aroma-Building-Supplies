@@ -619,11 +619,24 @@ main section.hero-slideshow {
   });
 
   const featuredProductIndexes = [0, 1, 2, 3, 8, 4, 5, 7];
+  const featuredProductImages = [
+    'images/products/5-k-style-aluminum-gutter.jpeg',
+    'images/products/premium-gutter-hangers.jpeg',
+    'images/products/2x3-gutter-elbow.jpeg',
+    'images/products/gutter-leaf-protector.jpeg',
+    'images/products/tremco-830-sealant.jpeg',
+    'images/products/leaf-catcher-cleanout.jpeg',
+    'images/products/exterior-siding-installation.jpeg',
+    'images/product-placeholder.svg'
+  ];
   [...document.querySelectorAll('a[data-path="product-catalog"]')]
     .filter((link) => link.textContent.trim().toLowerCase() === 'view product')
     .forEach((link, index) => {
       if (featuredProductIndexes[index] !== undefined) {
         link.href = `product.html?product=${featuredProductIndexes[index]}`;
+        const card = link.closest('.flex.flex-col.bg-surface-card');
+        const image = card?.querySelector('img');
+        if (image && featuredProductImages[index]) image.src = featuredProductImages[index];
       }
     });
 
