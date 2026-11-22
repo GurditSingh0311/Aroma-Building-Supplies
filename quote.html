@@ -33,7 +33,7 @@
     .whatsapp { background:#25d366; color:white; }
     .quote-error { display:none; margin-top:14px; border-radius:4px; background:#fef3f2; color:#b42318; padding:10px 12px; font-size:14px; font-weight:600; }
     .quote-error.show { display:block; }
-    @media(max-width:600px){.quote-line{grid-template-columns:64px minmax(0,1fr);}.quote-line img{width:64px;height:64px}.quote-stepper,.remove-item{grid-column:2}.send-grid{grid-template-columns:1fr}.quote-actions{align-items:stretch;flex-direction:column}.quote-actions .button{width:100%}.modal-overlay{padding:12px}.quote-modal{max-height:calc(100vh - 24px)}.modal-head,.modal-body{padding-left:20px;padding-right:20px}}
+    @media(max-width:600px){.quote-panel{padding:18px}.quote-line{grid-template-columns:64px minmax(0,1fr);gap:12px}.quote-line img{width:64px;height:64px}.quote-stepper,.remove-item{grid-column:2}.remove-item{justify-self:start}.send-grid{grid-template-columns:1fr}.quote-actions{align-items:stretch;flex-direction:column;padding:20px}.quote-actions .button{width:100%}.modal-overlay{padding:10px}.quote-modal{max-height:calc(100vh - 20px)}.modal-head,.modal-body{padding-left:18px;padding-right:18px}.modal-head h2{font-size:24px}.field input,.field textarea,.field select{font-size:16px}}
   </style>
 </head>
 <body>
@@ -85,9 +85,9 @@
       ['Leaf Catcher Cleanout Outlets','Rainware','$22.50','each','images/products/leaf-catcher-cleanout.jpeg'],
       ['HardiePanel Vertical Siding','Exterior','$58.20','/ sheet','images/products/exterior-siding-installation.jpeg'],
       ['65 mil Deck Vinyl Membrane','Deck Vinyl','Contact for pricing','','images/products/deck-vinyl-membrane.jpeg'],
-      ['Rockwool Comfortbatt R22','Insulation','$64.50','/ bag','images/product-placeholder.svg'],
+      ['Rockwool Comfortbatt R22','Insulation','$64.50','/ bag','images/products/rockwool-comfortbatt-r22.jpg'],
       ['Tremco 830 High-Performance Sealant','Adhesives & Sealants','$8.50','each','images/products/tremco-830-sealant.jpeg'],
-      ['ABS 295 Construction Adhesive','Adhesives & Sealants','Contact for pricing','','images/product-placeholder.svg']
+      ['ABS 295 Construction Adhesive','Adhesives & Sealants','Contact for pricing','','images/products/abs-295-construction-adhesive.jpg']
     ];
     const lines = document.querySelector('#quote-lines');
     const empty = document.querySelector('#quote-empty');
@@ -169,5 +169,6 @@
     render();
   </script>
   <script src="image-fallback.js"></script>
+  <script src="mobile-nav.js"></script>
 </body>
 </html>

@@ -43,6 +43,12 @@
     @media (max-width: 767px) {
       .desktop-filters { display: none; }
     }
+    @media (max-width: 640px) {
+      body { overflow-x: hidden; }
+      #quote-launcher { right: 12px; bottom: 12px; padding: 12px 14px; }
+      #quote-drawer > div { padding-left: 18px; padding-right: 18px; }
+      .product-card .grid-cols-\[112px_minmax\(0\2c 1fr\)\] { grid-template-columns: 108px minmax(0, 1fr); }
+    }
     .quote-overlay {
       background: rgba(11, 28, 48, .55);
       opacity: 0;
@@ -347,7 +353,7 @@
         details: 'Thermal batt • 2x6 wood framing',
         price: '$64.50',
         unit: '/ bag',
-        image: 'images/product-placeholder.svg'
+        image: 'images/products/rockwool-comfortbatt-r22.jpg'
       },
       {
         name: 'Tremco 830 High-Performance Sealant',
@@ -365,7 +371,7 @@
         details: 'Professional construction adhesive',
         price: 'Contact for pricing',
         unit: '',
-        image: 'images/product-placeholder.svg'
+        image: 'images/products/abs-295-construction-adhesive.jpg'
       }
     ];
 
@@ -667,5 +673,6 @@
     updateCatalog();
   </script>
   <script src="image-fallback.js"></script>
+  <script src="mobile-nav.js"></script>
 </body>
 </html>
