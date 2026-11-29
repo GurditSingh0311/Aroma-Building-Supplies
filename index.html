@@ -618,7 +618,7 @@ main section.hero-slideshow {
     link.href = 'products.html';
   });
 
-  const featuredProductIndexes = [0, 1, 2, 3, 8, 4, 5, 7];
+  const featuredProductIndexes = [0, 1, 2, 6, 18, 7, 8, 17];
   const featuredProductImages = [
     'images/products/5-k-style-aluminum-gutter.jpeg',
     'images/products/premium-gutter-hangers.jpeg',
@@ -626,8 +626,18 @@ main section.hero-slideshow {
     'images/products/gutter-leaf-protector.jpeg',
     'images/products/tremco-830-sealant.jpeg',
     'images/products/leaf-catcher-cleanout.jpeg',
-    'images/products/exterior-siding-installation.jpeg',
+    'images/products/vinyl-siding.jpeg',
     'images/products/rockwool-comfortbatt-r22.jpg'
+  ];
+  const featuredProductContent = [
+    ['Rainware', '5" K-Style Aluminum Gutter', '16 ft length • White / Brown / Charcoal', '$41.05', '/ length'],
+    ['Rainware', 'Premium Gutter Hangers', 'Heavy Duty Clip • 500 / Box', '$149.75', '/ box'],
+    ['Rainware', '2x3 B Gutter Elbow', 'Aluminum Fluted • Multiple Colors', '$1.97', 'each'],
+    ['Rainware', 'Gutter Leaf Protector', 'Perforated Aluminum • Multiple Finishes', '$19.85', 'each'],
+    ['Sealants', 'Tremco 830 High-Performance Sealant', '300 ml Cartridge • All Weather', '$8.50', 'each'],
+    ['Rainware', 'Leaf Catcher Cleanout Outlets', 'Heavy Gauge Aluminum • Removable Screen', '$22.50', 'each'],
+    ['Exterior', 'Vinyl Siding', 'Horizontal Vinyl Siding • Multiple Colours', 'Contact for pricing', ''],
+    ['Insulation', 'Rockwool Comfortbatt R22', 'Thermal Batt • 2x6 Wood Framing', '$64.50', '/ bag']
   ];
   [...document.querySelectorAll('a[data-path="product-catalog"]')]
     .filter((link) => link.textContent.trim().toLowerCase() === 'view product')
@@ -637,8 +647,25 @@ main section.hero-slideshow {
         const card = link.closest('.flex.flex-col.bg-surface-card');
         const image = card?.querySelector('img');
         if (image && featuredProductImages[index]) image.src = featuredProductImages[index];
+        const content = featuredProductContent[index];
+        const title = card?.querySelector('h4');
+        const label = title?.previousElementSibling;
+        const description = title?.nextElementSibling;
+        const priceRow = description?.nextElementSibling;
+        if (content && title && label && description && priceRow) {
+          label.textContent = content[0];
+          title.textContent = content[1];
+          description.textContent = content[2];
+          priceRow.innerHTML = `<span class="font-headline-md text-headline-md text-text-primary font-bold">${content[3]}</span>${content[4] ? `<span class="font-body-sm text-body-sm text-text-muted">${content[4]}</span>` : ''}`;
+        }
       }
     });
+
+  const exteriorCategoryCard = document.querySelector('main [data-path="exterior"]');
+  const exteriorCategoryImage = exteriorCategoryCard?.querySelector('img');
+  const exteriorCategoryDescription = exteriorCategoryCard?.querySelector('p');
+  if (exteriorCategoryImage) exteriorCategoryImage.src = 'images/products/vinyl-siding.jpeg';
+  if (exteriorCategoryDescription) exteriorCategoryDescription.textContent = 'Vinyl siding, inside and outside corners, J-channels, vented soffit, soffit trims, and Board & Batten siding.';
 
   document.querySelectorAll('[data-path="request-a-quote"]').forEach((link) => {
     link.href = 'quote.html';
