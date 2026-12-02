@@ -146,6 +146,7 @@
             <option value="deck-vinyl">Deck Vinyl</option>
             <option value="insulation">Insulation</option>
             <option value="adhesives-and-sealants">Adhesives &amp; Sealants</option>
+            <option value="stucco">Stucco</option>
           </select>
           <span id="product-count" class="text-sm font-medium text-muted" aria-live="polite"></span>
         </div>
@@ -462,6 +463,15 @@
         price: '$4.85',
         unit: '/ lb',
         image: 'images/products/gutter-coils.png'
+      },
+      {
+        name: 'Senergy Acrylic Stucco',
+        category: 'stucco',
+        label: 'Stucco',
+        details: 'Fine, Classic, Sahara and Skip Trowel finishes',
+        price: '$108.00',
+        unit: '/ bucket',
+        image: 'images/products/senergy-acrylic-stucco.png'
       }
     ];
 
@@ -471,7 +481,8 @@
       { value: 'exterior', label: 'Exterior' },
       { value: 'deck-vinyl', label: 'Deck Vinyl' },
       { value: 'insulation', label: 'Insulation' },
-      { value: 'adhesives-and-sealants', label: 'Adhesives & Sealants' }
+      { value: 'adhesives-and-sealants', label: 'Adhesives & Sealants' },
+      { value: 'stucco', label: 'Stucco' }
     ];
 
     const productGrid = document.querySelector('#product-grid');
@@ -512,7 +523,7 @@
         </div>
       </article>`;
 
-    const gutterCoilsIndex = products.length - 1;
+    const gutterCoilsIndex = products.findIndex((product) => product?.name === 'Gutter Coils');
     const downpipeIndex = products.findIndex((product) => product?.name === 'Rainware Downpipe');
     const priorityIndexes = [gutterCoilsIndex, 0, downpipeIndex];
     const displayIndexes = [...new Set([...priorityIndexes, ...products.keys()])];

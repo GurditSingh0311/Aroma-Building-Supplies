@@ -683,7 +683,22 @@ main section.hero-slideshow {
     });
   });
 
-  const catalogueCategories = ['rainware', 'exterior', 'deck-vinyl', 'insulation', 'adhesives-and-sealants'];
+  const stuccoTemplate = document.querySelector('main a[data-path="adhesives-and-sealants"]');
+  if (stuccoTemplate) {
+    const stuccoCard = stuccoTemplate.cloneNode(true);
+    stuccoCard.dataset.path = 'stucco';
+    const image = stuccoCard.querySelector('img');
+    image.src = 'images/products/senergy-acrylic-stucco.png';
+    image.alt = 'Senergy Acrylic Stucco bucket and finish samples';
+    image.dataset.alt = image.alt;
+    image.classList.replace('object-cover', 'object-contain');
+    image.classList.remove('group-hover:scale-105');
+    stuccoCard.querySelector('h3').textContent = 'Stucco';
+    stuccoCard.querySelector('p').textContent = 'Senergy acrylic stucco in Fine, Classic, Sahara and Skip Trowel finishes.';
+    stuccoTemplate.after(stuccoCard);
+  }
+
+  const catalogueCategories = ['rainware', 'exterior', 'deck-vinyl', 'insulation', 'adhesives-and-sealants', 'stucco'];
   catalogueCategories.forEach((category) => {
     document.querySelectorAll(`[data-path="${category}"]`).forEach((link) => {
       link.href = `products.html?category=${category}`;
