@@ -249,23 +249,6 @@ footer img[alt="Aroma Building Supplies Logo"] {
   height: 4.5rem;
 }
 
-@media (min-width: 1024px) {
-  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a {
-    grid-column: span 2 / span 2;
-  }
-
-  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
-  main section:nth-of-type(2) .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > a:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-}
 
 /* Full-image rotating hero */
 main section.hero-slideshow {
@@ -693,7 +676,8 @@ main section.hero-slideshow {
     image.dataset.alt = image.alt;
     image.classList.replace('object-cover', 'object-contain');
     image.classList.remove('group-hover:scale-105');
-    stuccoCard.querySelector('h3').textContent = 'Stucco';
+    image.parentElement.classList.replace('bg-surface-container', 'bg-white');
+    stuccoCard.querySelector('h3').textContent = 'Acrylic Stucco';
     stuccoCard.querySelector('p').textContent = 'Senergy acrylic stucco in Fine, Classic, Sahara and Skip Trowel finishes.';
     stuccoTemplate.after(stuccoCard);
   }
