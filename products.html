@@ -453,6 +453,15 @@
         price: 'Contact for pricing',
         unit: '',
         image: 'images/products/abs-295-construction-adhesive.jpg'
+      },
+      {
+        name: 'Gutter Coils',
+        category: 'rainware',
+        label: 'Rainware',
+        details: 'Sizes: 11 7/8 in and 13.5 in',
+        price: '$4.85',
+        unit: '/ lb',
+        image: 'images/products/gutter-coils.png'
       }
     ];
 
@@ -503,7 +512,9 @@
         </div>
       </article>`;
 
-    productGrid.innerHTML = products.map((product, index) => product ? productCard(product, index) : '').join('');
+    const gutterCoilsIndex = products.length - 1;
+    productGrid.innerHTML = productCard(products[gutterCoilsIndex], gutterCoilsIndex)
+      + products.slice(0, gutterCoilsIndex).map((product, index) => product ? productCard(product, index) : '').join('');
 
     const categoryCount = (category) => category === 'all'
       ? products.filter(Boolean).length
