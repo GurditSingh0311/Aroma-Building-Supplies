@@ -513,8 +513,10 @@
       </article>`;
 
     const gutterCoilsIndex = products.length - 1;
-    productGrid.innerHTML = productCard(products[gutterCoilsIndex], gutterCoilsIndex)
-      + products.slice(0, gutterCoilsIndex).map((product, index) => product ? productCard(product, index) : '').join('');
+    const downpipeIndex = products.findIndex((product) => product?.name === 'Rainware Downpipe');
+    const priorityIndexes = [gutterCoilsIndex, 0, downpipeIndex];
+    const displayIndexes = [...new Set([...priorityIndexes, ...products.keys()])];
+    productGrid.innerHTML = displayIndexes.map((index) => products[index] ? productCard(products[index], index) : '').join('');
 
     const categoryCount = (category) => category === 'all'
       ? products.filter(Boolean).length
