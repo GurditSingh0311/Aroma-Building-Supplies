@@ -187,9 +187,8 @@
     </section>
   </main>
 
-  <button id="quote-launcher" class="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded bg-navy px-5 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-white shadow-xl hover:bg-slate-800" type="button" aria-controls="quote-drawer" aria-expanded="false">
-    <span class="material-symbols-outlined">request_quote</span>
-    <span>Get a Quote</span>
+  <button id="quote-launcher" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 font-heading text-sm font-bold text-white shadow-lg hover:bg-slate-800" type="button" aria-controls="quote-drawer" aria-expanded="false">
+    <span>Quote list</span>
     <span id="quote-count" class="flex h-6 min-w-6 items-center justify-center rounded-full bg-brand px-1.5 text-xs">0</span>
   </button>
 
@@ -234,9 +233,8 @@
         </label>
         <p id="quote-error" class="hidden rounded bg-red-50 px-3 py-2 text-sm font-medium text-red-700" role="alert"></p>
       </form>
-    </div>
 
-    <div class="border-t border-line bg-slate-50 px-5 py-4 sm:px-7">
+    <div class="mt-6 border-t border-line pt-5">
       <p class="mb-3 text-xs leading-5 text-muted">Your product list and contact details will be prepared as a message. You can review it before sending.</p>
       <a class="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded bg-navy px-4 font-heading text-sm font-bold uppercase text-white hover:bg-slate-800" href="quote.html"><span class="material-symbols-outlined">fact_check</span> Review Full Quote</a>
       <div class="grid gap-3 sm:grid-cols-2">
@@ -247,6 +245,7 @@
           <span class="material-symbols-outlined">mail</span> Send by Email
         </button>
       </div>
+    </div>
     </div>
   </aside>
 
@@ -279,7 +278,7 @@
         <p class="mt-4 text-sm leading-6 text-muted">Available throughout the Fraser Valley and Lower Mainland. Contact us to confirm availability.</p>
       </div>
     </div>
-  </footer>
+  <div class="mx-auto max-w-7xl px-4 pb-6 text-sm text-muted">© 2026 Aroma Building Supplies. All rights reserved.<nav aria-label="Site policies"><a href="policies.html#privacy">Privacy Policy</a> · <a href="policies.html#delivery">Delivery Policy</a> · <a href="policies.html#contractor">Contractor Terms</a></nav></div></footer>
 
   <script>
     const products = [
@@ -400,23 +399,15 @@
         unit: '/ box',
         image: 'images/products/vinyl-vented-soffit.jpeg'
       },
+      null,
       {
-        name: 'F-Channel for Soffit',
-        category: 'exterior',
-        label: 'Exterior',
-        details: 'Soffit receiving trim • Multiple colours',
-        price: 'Contact for pricing',
-        unit: '',
-        image: 'images/products/vinyl-vented-soffit.jpeg'
-      },
-      {
-        name: 'J-Channel for Soffit',
+        name: 'Aluminium J-Channel for Soffit',
         category: 'exterior',
         label: 'Exterior',
         details: 'Soffit finishing trim • Multiple colours',
-        price: 'Contact for pricing',
-        unit: '',
-        image: 'images/products/vinyl-j-channel.jpeg'
+        price: '$5.23',
+        unit: '/ piece',
+        image: 'images/products/jchannel.jpg'
       },
       {
         name: 'Board & Batten Vinyl Siding',
@@ -512,11 +503,11 @@
         </div>
       </article>`;
 
-    productGrid.innerHTML = products.map(productCard).join('');
+    productGrid.innerHTML = products.map((product, index) => product ? productCard(product, index) : '').join('');
 
     const categoryCount = (category) => category === 'all'
-      ? products.length
-      : products.filter((product) => product.category === category).length;
+      ? products.filter(Boolean).length
+      : products.filter((product) => product?.category === category).length;
 
     filterList.innerHTML = categories.map((category) => `
       <button class="filter-button flex w-full items-center justify-between rounded border border-transparent px-3 py-2.5 text-left font-heading text-sm font-semibold text-muted hover:bg-slate-50 hover:text-ink" type="button" data-category="${category.value}" aria-pressed="false">
@@ -602,7 +593,7 @@
       window.localStorage.setItem('aromaQuote', JSON.stringify(quote));
     };
 
-    const quoteQuantity = () => Object.values(quote).reduce((total, quantity) => total + quantity, 0);
+    const quoteQuantity = () => Object.entries(quote).reduce((total, [index, quantity]) => total + (products[index] ? quantity : 0), 0);
 
     const renderQuote = () => {
       const entries = Object.entries(quote).filter(([index, quantity]) => products[index] && quantity > 0);
