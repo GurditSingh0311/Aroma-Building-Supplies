@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="site-pages.css">
   <style>
     .page-hero h1 { font-size: clamp(30px, 5vw, 48px); text-wrap: balance; }
+    .about-card { display: block; }
+    .about-card:hover, .about-card:focus-visible { border-color: var(--brand); }
+    .about-card span:last-child { display: inline-block; margin-top: 12px; color: var(--brand-dark); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -30,9 +33,29 @@
           <span class="eyebrow">About Aroma</span>
           <h1>Building materials made simple</h1>
           <p>Aroma Building Supplies supports homeowners, tradespeople and contractors with dependable materials, practical service and clear help from product selection through delivery.</p>
-          <div class="hero-actions"><a class="button button-primary" href="products.html">Browse Products</a><a class="button button-secondary" href="contact.html">Contact Our Team</a></div>
+          <div class="hero-actions"><a class="button button-primary" href="products.html">Browse Products</a></div>
         </div>
         <img class="hero-image" src="images/about-customer-service.png" alt="A building supply specialist helping a customer plan their project">
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="people-heading">
+      <div class="container">
+        <div class="section-heading"><h2 id="people-heading">People behind your project</h2></div>
+        <div class="grid-2">
+          <a class="card about-card" href="team.html">
+            <span class="icon" aria-hidden="true">groups</span>
+            <h3>Meet Our Team</h3>
+            <p>Get to know the people at Aroma and find their direct contact details.</p>
+            <span aria-hidden="true">View team →</span>
+          </a>
+          <a class="card about-card" href="installers.html">
+            <span class="icon" aria-hidden="true">construction</span>
+            <h3>Recommended Installers</h3>
+            <p>Find local exterior installation companies and contact them directly.</p>
+            <span aria-hidden="true">View installers →</span>
+          </a>
+        </div>
       </div>
     </section>
 

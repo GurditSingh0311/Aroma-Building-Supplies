@@ -1,0 +1,19 @@
+.directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.directory-card { min-width: 0; padding: 18px; }
+.directory-card img { display: block; width: 100%; height: 260px; object-fit: contain; background: var(--soft); border-radius: 4px; }
+.directory-card h2 { margin: 16px 0 6px; font: 700 21px/1.25 "Space Grotesk", sans-serif; }
+.directory-card p { margin-bottom: 8px; }
+.directory-card > a:last-child { color: var(--brand-dark); overflow-wrap: anywhere; text-decoration: underline; }
+.team-grid { max-width: 880px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 981px) {
+  .installer-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .installer-grid > .directory-card { grid-column: span 2; }
+  .installer-grid > .directory-card:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 980px) { .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (641px <= width <= 980px) {
+  .installer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .installer-grid > .directory-card { grid-column: span 2; }
+  .installer-grid > .directory-card:last-child { grid-column: 2 / span 2; }
+}
+@media (max-width: 640px) { .directory-grid { grid-template-columns: minmax(0, 1fr); } }
